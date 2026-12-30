@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
-import { findCheckout, markPaid, savePaymentKey } from "@/lib/server/checkouts";
+import { beginPayment, cancelPayment, findCheckout, finishPayment } from "@/lib/server/checkouts";
 import { confirmPayment } from "@/lib/server/toss";
 
 // 결제창에서 인증을 마치면 토스페이먼츠가 이 주소(successUrl)로 돌려보냅니다.
@@ -32,7 +32,9 @@ async function finish(order: { paymentKey: string; orderId: string; amount: numb
     if (!checkout || !paymentKey) return "/checkout/fail?code=ORDER_NOT_FOUND";
     if (checkout.status === "paid") return done;
     if (checkout.amount !== amount) return "/checkout/fail?code=AMOUNT_MISMATCH";
-    await savePaymentKey(orderId, paymentKey);
+    const begun = await beginPayment(orderId, paymentKey);
+    if (begun === "paid") return done;
+    if (begun !== "ready") return "/checkout/fail?code=POINTS_SHORT";
   } catch (error) {
     console.error(error);
     return "/checkout/fail?code=NOT_CONFIRMED";
@@ -41,11 +43,18 @@ async function finish(order: { paymentKey: string; orderId: string; amount: numb
   const confirmed = await confirmPayment(order);
   if (confirmed.result === "unknown") return checkAgain;
   if (confirmed.result === "rejected") {
+    try {
+      await cancelPayment(orderId);
+    } catch (error) {
+      // 다시 확인하면 결제는 또 거절되고, 그때 적립금을 돌려줍니다.
+      console.error(error);
+      return checkAgain;
+    }
     return `/checkout/fail?${new URLSearchParams({ code: confirmed.code })}`;
   }
 
   try {
-    await markPaid(orderId, { paymentKey, ...confirmed });
+    await finishPayment(orderId, { paymentKey, ...confirmed });
     return done;
   } catch (error) {
     console.error(error);

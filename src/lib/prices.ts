@@ -5,6 +5,8 @@ export type Price = {
   /** 지금 가격 */
   now: number;
   discountPct: number;
+  /** 입소문 점수 */
+  buzz: number;
   maxPct: number;
   /** 반응이 없어도 처음부터 적용되는 할인율 */
   startPct: number;

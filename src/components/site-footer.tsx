@@ -1,13 +1,9 @@
-// 대괄호로 적힌 곳은 실제 가게 정보로 바꿔 주세요.
+// 연습용이라 지어낸 예시입니다. 실제로 판매하려면 진짜 조건으로 바꾸고, 상호·대표자·사업자등록번호·통신판매업신고번호·
+// 주소·연락처도 여기에 적어야 합니다.
 const POLICIES = [
-  { title: "배송", text: "[배송 기간과 배송비]" },
-  { title: "교환·반품", text: "[교환·반품 기간과 조건]" },
-  { title: "보증·수리", text: "[보증 기간과 수리 정책]" },
-];
-
-const BUSINESS_INFO = [
-  "상호 [상호명] · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업신고 [신고번호]",
-  "주소 [사업장 주소] · 고객센터 [전화번호] · 이메일 [이메일 주소]",
+  { title: "배송", text: "예시: 결제 뒤 2~3일, 배송비 무료" },
+  { title: "교환·반품", text: "예시: 받은 날부터 7일 안에 신청" },
+  { title: "보증·수리", text: "예시: 1년 무상 수리" },
 ];
 
 export function SiteFooter() {
@@ -23,11 +19,10 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="flex flex-col gap-1 border-t border-footer-text/20 pt-6 text-[14px] text-footer-muted">
-          {BUSINESS_INFO.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
+        <p className="border-t border-footer-text/20 pt-6 text-[14px] text-footer-muted">
+          웹 개발을 배우며 만든 연습용 쇼핑몰입니다. 가게와 상품, 정책은 모두 지어낸 것이고 결제는 토스페이먼츠의 테스트
+          환경에서만 됩니다.
+        </p>
       </div>
     </footer>
   );

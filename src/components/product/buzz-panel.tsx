@@ -7,7 +7,7 @@ import { usePrices } from "@/lib/price-store";
 import { percent } from "@/lib/prices";
 import { productHref, type Product } from "@/lib/products";
 
-/** 좋아요와 댓글이 가격을 얼마나 내렸는지 보여 주고, 여기서 바로 좋아요를 누르게 합니다. */
+/** 좋아요, 댓글, 후기가 가격을 얼마나 내렸는지 보여 주고, 여기서 바로 좋아요를 누르게 합니다. */
 export function BuzzPanel({ product }: { product: Product }) {
   const price = usePrices()[product.slug];
   const { liked, toggleLike } = useLiked();
@@ -51,7 +51,7 @@ export function BuzzPanel({ product }: { product: Product }) {
       <p className="text-[15px]">
         {price.discountPct >= price.maxPct
           ? "가장 낮은 가격까지 내려왔습니다."
-          : `좋아요 하나에 ${percent(price.pctPer.like)}, 댓글을 쓴 한 사람마다 ${percent(price.pctPer.comment)}씩 가격이 내려갑니다.`}
+          : `좋아요 하나에 ${percent(price.pctPer.like)}, 댓글을 쓴 한 사람마다 ${percent(price.pctPer.comment)}, 산 사람의 후기 하나에 ${percent(price.pctPer.review)}씩 가격이 내려갑니다.`}
       </p>
       <div className="grid grid-cols-2 gap-2.5">
         <button

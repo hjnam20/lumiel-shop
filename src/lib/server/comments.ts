@@ -1,5 +1,6 @@
 import "server-only";
 
+import { formatDay } from "@/lib/date";
 import { getMember } from "@/lib/server/member";
 import { sessionClient } from "@/lib/server/supabase";
 
@@ -26,12 +27,11 @@ export async function readComments(slug: string): Promise<Comment[]> {
     >();
   if (error) throw new Error(`댓글을 읽지 못했습니다: ${error.message}`);
 
-  const day = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeZone: "Asia/Seoul" });
   return data.map((row) => ({
     id: row.id,
     nickname: row.profiles.nickname,
     body: row.body,
-    date: day.format(new Date(row.created_at)),
+    date: formatDay(row.created_at),
     mine: row.user_id === member?.id,
   }));
 }

@@ -22,11 +22,26 @@ export function OrderLines({ lines }: { lines: OrderLine[] }) {
   );
 }
 
-export function OrderTotal({ amount }: { amount: number }) {
+/** 적립금을 썼으면 상품 금액과 적립금도 함께 보여 줍니다. */
+export function OrderTotal({ amount, points = 0 }: { amount: number; points?: number }) {
   return (
-    <p className="flex items-baseline justify-between border-t border-ink pt-4">
-      <span>결제 금액</span>
-      <span className="text-[24px] font-medium">{won(amount)}</span>
-    </p>
+    <div className="flex flex-col gap-2 border-t border-ink pt-4">
+      {points > 0 && (
+        <>
+          <p className="flex justify-between text-[15px]">
+            <span className="text-muted">상품 금액</span>
+            <span>{won(amount + points)}</span>
+          </p>
+          <p className="flex justify-between text-[15px]">
+            <span className="text-muted">적립금 사용</span>
+            <span className="text-wine">-{won(points)}</span>
+          </p>
+        </>
+      )}
+      <p className="flex items-baseline justify-between">
+        <span>결제 금액</span>
+        <span className="text-[24px] font-medium">{won(amount)}</span>
+      </p>
+    </div>
   );
 }

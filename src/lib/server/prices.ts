@@ -49,6 +49,7 @@ export async function readPrices(): Promise<Prices> {
           base: row.base_price,
           now: row.price,
           discountPct: row.discount_pct,
+          buzz: row.buzz,
           maxPct: row.max_discount_pct,
           startPct: (row.buzz - earned) * row.pct_per_point,
           likes: row.like_count,

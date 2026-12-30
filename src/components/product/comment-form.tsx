@@ -1,11 +1,7 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
-import {
-  addComment,
-  deleteComment,
-  type CommentResult,
-} from "@/app/products/[slug]/actions";
+import { useActionState } from "react";
+import { addComment, type CommentResult } from "@/app/products/[slug]/actions";
 import { MAX_COMMENT } from "@/lib/comment";
 import { refreshPrices } from "@/lib/price-store";
 
@@ -50,29 +46,5 @@ export function CommentForm({ slug }: { slug: string }) {
         </p>
       )}
     </form>
-  );
-}
-
-export function DeleteComment({ id }: { id: number }) {
-  const [busy, start] = useTransition();
-  const [failed, setFailed] = useState(false);
-  return (
-    <span className="flex flex-none items-center gap-3 text-[14px]">
-      {failed && <span role="alert">지우지 못했습니다.</span>}
-      <button
-        type="button"
-        disabled={busy}
-        onClick={() =>
-          start(async () => {
-            const deleted = await deleteComment(id);
-            setFailed(!deleted);
-            if (deleted) refreshPrices();
-          })
-        }
-        className="h-11 text-wine disabled:cursor-default disabled:opacity-60"
-      >
-        지우기
-      </button>
-    </span>
   );
 }

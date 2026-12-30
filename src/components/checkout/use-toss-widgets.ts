@@ -52,6 +52,8 @@ export function useTossWidgets(clientKey: string, amount: number) {
 
   // 주문서를 연 채 장바구니가 바뀌면 결제 금액도 맞춥니다.
   useEffect(() => {
+    // 적립금으로 모두 내면 결제창을 쓰지 않습니다. 토스페이먼츠에는 0원을 알릴 수 없습니다.
+    if (amount === 0) return;
     firstAmount.current = amount;
     toss?.widgets.setAmount({ currency: "KRW", value: amount }).catch(console.error);
   }, [toss, amount]);

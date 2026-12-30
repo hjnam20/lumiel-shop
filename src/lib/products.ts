@@ -25,6 +25,9 @@ export type Product = {
   kind: Kind;
   metal: Metal;
   description: string;
+  /** 크기와 중량. 지금은 지어낸 예시입니다. 실제로 판매하려면 잰 값으로 바꿔야 합니다. */
+  dimensions: string;
+  weight: string;
 };
 
 export const products: Product[] = [
@@ -35,6 +38,8 @@ export const products: Product[] = [
     kind: "ring",
     metal: "gold",
     description: "한 알의 스톤을 높이 올려 세팅한 가장 기본적인 반지입니다. 매일 끼기 좋은 얇은 밴드로 만들었습니다.",
+    dimensions: "스톤 지름 5mm, 밴드 폭 1.6mm",
+    weight: "2.1g (12호 기준)",
   },
   {
     slug: "drop-pendant-necklace",
@@ -43,6 +48,8 @@ export const products: Product[] = [
     kind: "necklace",
     metal: "gold",
     description: "물방울 모양 펜던트가 쇄골 아래로 가볍게 떨어지는 목걸이입니다.",
+    dimensions: "펜던트 7 × 11mm, 체인 길이 42cm",
+    weight: "2.8g",
   },
   {
     slug: "mini-hoop-earrings",
@@ -51,6 +58,8 @@ export const products: Product[] = [
     kind: "earring",
     metal: "silver",
     description: "귓불에 붙듯이 감기는 작은 링 귀걸이입니다. 다른 귀걸이와 겹쳐 착용하기 좋습니다.",
+    dimensions: "지름 11mm, 두께 2mm",
+    weight: "1.6g (한 쌍)",
   },
   {
     slug: "charm-bangle",
@@ -59,6 +68,8 @@ export const products: Product[] = [
     kind: "bracelet",
     metal: "rose",
     description: "둥근 참 하나가 달린 단단한 뱅글 팔찌입니다.",
+    dimensions: "안지름 58mm, 참 지름 7mm",
+    weight: "8.4g",
   },
   {
     slug: "twist-band-ring",
@@ -67,6 +78,8 @@ export const products: Product[] = [
     kind: "ring",
     metal: "silver",
     description: "두 줄을 꼬아 만든 밴드 반지입니다. 스톤 없이 결만으로 빛을 냅니다.",
+    dimensions: "밴드 폭 2.8mm",
+    weight: "2.6g (12호 기준)",
   },
   {
     slug: "pearl-necklace",
@@ -75,6 +88,8 @@ export const products: Product[] = [
     kind: "necklace",
     metal: "silver",
     description: "알이 고른 담수 진주를 한 줄로 엮은 목걸이입니다.",
+    dimensions: "진주 지름 7mm, 길이 43cm",
+    weight: "24g",
   },
   {
     slug: "teardrop-earrings",
@@ -83,6 +98,8 @@ export const products: Product[] = [
     kind: "earring",
     metal: "rose",
     description: "걸을 때마다 흔들리는 물방울 모양 드롭 귀걸이입니다.",
+    dimensions: "드롭 6 × 9mm, 전체 길이 22mm",
+    weight: "2.4g (한 쌍)",
   },
   {
     slug: "ball-chain-bracelet",
@@ -91,6 +108,8 @@ export const products: Product[] = [
     kind: "bracelet",
     metal: "gold",
     description: "작은 볼을 이어 만든 체인 팔찌입니다. 손목에 가볍게 감깁니다.",
+    dimensions: "볼 지름 3mm, 길이 17cm",
+    weight: "4.2g",
   },
 ];
 
@@ -115,6 +134,12 @@ export function hasMetalChoice(product: Product): boolean {
 
 export function materialOf(product: Product, metal: Metal = product.metal): string {
   return hasMetalChoice(product) ? METALS[metal] : "담수 진주";
+}
+
+/** 상품 정보에 적는 소재 설명. 지금은 지어낸 예시입니다. */
+export function makeOf(product: Product, metal: Metal): string {
+  if (!hasMetalChoice(product)) return "담수 진주, 실버 925 잠금 장식";
+  return metal === "silver" ? "실버 925" : `실버 925에 ${METALS[metal]} 도금`;
 }
 
 /** 제품 사진을 설명하는 글 */

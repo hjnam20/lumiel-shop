@@ -1,7 +1,8 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { safePath } from "@/lib/safe-path";
+import { MY_ORDER, MY_ORDER_PATH } from "@/lib/server/my-order";
 import { adminClient, sessionClient } from "@/lib/server/supabase";
 
 export type FormResult = {
@@ -89,6 +90,8 @@ export async function logout() {
   const supabase = await sessionClient();
   const { error } = await supabase.auth.signOut({ scope: "local" });
   if (error) console.error(error);
+  // 다음에 쓰는 사람이 주문 완료 화면에서 배송지를 볼 수 없게 합니다.
+  (await cookies()).delete({ name: MY_ORDER, path: MY_ORDER_PATH });
 }
 
 const text = (form: FormData, name: string) => String(form.get(name) ?? "").trim();

@@ -21,9 +21,13 @@ export function isCartItem(value: unknown): value is CartItem {
 export type OrderLine = {
   slug: string;
   name: string;
+  metal: Metal;
   material: string;
   size: number | null;
   unitPrice: number;
+  /** 주문할 때의 할인율과 입소문 점수. 산 뒤에 가격이 더 내려가면 이때와 비교합니다. */
+  discountPct: number;
+  buzz: number;
   quantity: number;
 };
 
@@ -46,15 +50,19 @@ export function toOrderLines(items: CartItem[], prices: Prices): OrderLine[] {
     if (!product) continue;
     const key = itemKey(item);
     const line = lines.get(key);
+    const price = prices[product.slug];
     if (line) {
       line.quantity += 1;
     } else {
       lines.set(key, {
         slug: product.slug,
         name: product.name,
+        metal: item.metal,
         material: materialOf(product, item.metal),
         size: product.kind === "ring" ? item.size : null,
-        unitPrice: prices[product.slug].now,
+        unitPrice: price.now,
+        discountPct: price.discountPct,
+        buzz: price.buzz,
         quantity: 1,
       });
     }
@@ -75,12 +83,3 @@ export function orderName(lines: OrderLine[]): string {
 export function lineOption({ material, size }: OrderLine): string {
   return size === null ? material : `${material}, ${size}호`;
 }
-
-export type Shipping = {
-  recipient: string;
-  phone: string;
-  postcode: string;
-  address: string;
-  addressDetail: string;
-  memo: string;
-};

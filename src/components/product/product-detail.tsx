@@ -12,7 +12,7 @@ import { useCart } from "@/lib/browser-store";
 import {
   hasMetalChoice,
   KINDS,
-  materialOf,
+  makeOf,
   METALS,
   productAlt,
   productImage,
@@ -57,7 +57,6 @@ export function ProductDetail({ product }: { product: Product }) {
 
   const isRing = product.kind === "ring";
   const canPickMetal = hasMetalChoice(product);
-  const material = materialOf(product, metal);
   const tryOn = tryOnHref([product.key], { metal });
 
   const add = () => {
@@ -179,13 +178,13 @@ export function ProductDetail({ product }: { product: Product }) {
           className="flex-[1_1_300px] font-serif text-[clamp(28px,2.6vw,36px)] leading-[1.4]"
         >
           소재와 크기
+          <span className="mt-1 block font-sans text-[15px] text-muted">연습용으로 지어낸 예시입니다.</span>
         </h2>
-        {/* 대괄호로 적힌 곳은 실제 상품 정보로 바꿔 주세요. */}
         <dl className="min-w-0 flex-[2_1_520px] border-b border-line">
-          <SpecRow term="소재">{material} [순도와 도금 여부]</SpecRow>
-          <SpecRow term="크기">[가로 × 세로 mm]</SpecRow>
-          <SpecRow term="중량">[중량 g]</SpecRow>
-          <SpecRow term="배송">[배송 기간과 배송비]</SpecRow>
+          <SpecRow term="소재">{makeOf(product, metal)}</SpecRow>
+          <SpecRow term="크기">{product.dimensions}</SpecRow>
+          <SpecRow term="중량">{product.weight}</SpecRow>
+          <SpecRow term="배송">결제 뒤 2~3일, 배송비 무료</SpecRow>
         </dl>
       </section>
     </>

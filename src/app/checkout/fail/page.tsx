@@ -12,6 +12,7 @@ const REASONS: Record<string, string> = {
   REJECT_CARD_COMPANY: "카드사에서 결제를 거절했습니다. 카드 정보를 확인하거나 다른 결제수단을 골라 주세요.",
   NOT_FOUND_PAYMENT_SESSION: "결제 시간이 지났습니다. 주문서에서 다시 결제해 주세요.",
   ORDER_NOT_FOUND: "주문 내용을 찾지 못했습니다. 주문서에서 다시 결제해 주세요.",
+  POINTS_SHORT: "쓸 수 있는 적립금이 모자라서 결제를 멈췄습니다. 주문서에서 적립금을 다시 정해 주세요.",
   AMOUNT_MISMATCH: "주문 금액과 결제 금액이 달라서 결제를 멈췄습니다.",
 };
 

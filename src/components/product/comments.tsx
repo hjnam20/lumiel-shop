@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { CommentForm, DeleteComment } from "@/components/product/comment-form";
+import { deleteComment } from "@/app/products/[slug]/actions";
+import { CommentForm } from "@/components/product/comment-form";
+import { DeleteButton } from "@/components/product/delete-button";
 import { productHref, type Product } from "@/lib/products";
 import { readComments } from "@/lib/server/comments";
 import { getMember } from "@/lib/server/member";
@@ -32,7 +34,7 @@ export async function Comments({ product }: { product: Product }) {
                   <span className="font-medium">{nickname}</span>
                   <span className="text-[14px] text-muted">{date}</span>
                 </p>
-                {mine && <DeleteComment id={id} />}
+                {mine && <DeleteButton onDelete={deleteComment.bind(null, id)} />}
               </div>
               <p className="break-words whitespace-pre-wrap">{body}</p>
             </li>
