@@ -2,6 +2,7 @@
 // 사용법: node scripts/send-env.mjs
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 
 const KEYS = {
@@ -11,6 +12,16 @@ const KEYS = {
   SUPABASE_PUBLISHABLE_KEY: "config",
   SUPABASE_SECRET_KEY: "secret",
 };
+
+// 설치돼 있지 않아도 되도록 npx로 실행합니다. 처음에는 내려받느라 1분쯤 걸립니다.
+const VERCEL = "npx --yes vercel@69.10.0";
+const cwd = fileURLToPath(new URL("..", import.meta.url));
+
+console.log("Vercel 로그인을 확인합니다.");
+if (spawnSync(`${VERCEL} whoami`, { shell: true, stdio: "inherit", cwd }).status !== 0) {
+  console.log("\n로그인하지 못했습니다. 키는 보내지 않았습니다.");
+  process.exit(1);
+}
 
 const env = parseEnv(readFileSync(new URL("../.env.local", import.meta.url), "utf8"));
 let failed = 0;
@@ -24,8 +35,8 @@ for (const [name, type] of Object.entries(KEYS)) {
   }
   // 값은 명령어에 적지 않고 입력으로 넘겨서, 실행 기록에 남지 않게 합니다.
   const { status, stderr } = spawnSync(
-    `vercel env add ${name} --environment production --type ${type} --force --yes`,
-    { shell: true, input: value, encoding: "utf8", cwd: new URL("..", import.meta.url) },
+    `${VERCEL} env add ${name} --environment production --type ${type} --force --yes`,
+    { shell: true, input: value, encoding: "utf8", cwd },
   );
   if (status === 0) {
     console.log(`보냄: ${name}`);
