@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMIEL 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600&family=Gowun+Batang:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FCFAFA}
+a{color:#2C1A24;text-decoration:none}a:hover{color:#6B2438}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #6B2438;outline-offset:3px}
+@media (max-width:920px){.hd{grid-template-columns:auto minmax(0,1fr)!important}.nav{order:3;grid-column:1/-1;gap:0 24px!important}}
+@media (max-width:760px){.nav{justify-content:space-between;gap:0 8px!important}.hd3{gap:0 8px!important}.wrap{padding-left:20px!important;padding-right:20px!important}.tabs{gap:0 20px!important}.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:36px 12px!important}}
+@media (max-width:900px){.flush{padding:0!important}.pad{padding:56px 20px!important}}
+@media (max-width:760px){.hero-img{height:auto!important;aspect-ratio:1/1;bottom:auto!important;top:0!important}.hero-text{justify-content:flex-end!important;padding:calc(100vw + 36px) 20px 56px!important}.card-row{flex-direction:column!important;align-items:stretch!important}}
+</style>
+</helmet>
+<div id="top" style="font-family: 'Gothic A1', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #2C1A24; background: #FCFAFA; font-size: 16px; line-height: 1.6; word-break: keep-all">
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<header style="position: relative; z-index: 20; background: #FCFAFA; border-bottom: 1px solid #E4D9DC">
+<div class="wrap hd" style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 14px 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 32px">
+<nav class="nav" aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 15px; font-weight: 500">
+<a href="{{ href.shop }}" onClick="{{ nav.ring }}" style="line-height: 44px">반지</a>
+<a href="{{ href.shop }}" onClick="{{ nav.necklace }}" style="line-height: 44px">목걸이</a>
+<a href="{{ href.shop }}" onClick="{{ nav.earring }}" style="line-height: 44px">귀걸이</a>
+<a href="{{ href.shop }}" onClick="{{ nav.bracelet }}" style="line-height: 44px">팔찌</a>
+<a href="{{ href.tryon }}" onClick="{{ nav.tryon }}" style="line-height: 44px; color: #6B2438">가상 시착</a>
+</nav>
+<a href="{{ href.home }}" onClick="{{ nav.home }}" aria-label="LUMIEL 홈" style="font-family: Marcellus, 'Gowun Batang', serif; font-size: 29px; letter-spacing: 0.24em; line-height: 44px; padding-left: 0.24em">LUMIEL</a>
+<div style="display: flex; align-items: center; justify-content: flex-end">
+<button type="button" onClick="{{ toggleCart }}" aria-expanded="{{ cartOpen }}" aria-label="{{cartLabel}}" style="height: 44px; padding: 0 6px 0 10px; background: none; border: 0; color: #2C1A24; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="min-width: 14px; font-size: 14px; font-weight: 500; line-height: 22px">{{cartCount}}</span></button>
+</div>
+</div>
+<sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="장바구니" style="position: absolute; z-index: 30; top: 100%; right: max(24px, calc(50% - 640px)); width: min(400px, calc(100% - 48px)); box-sizing: border-box; padding: 24px; background: #FCFAFA; border: 1px solid #D3C2C7; box-shadow: 0 18px 40px rgba(44,26,36,0.14); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><h2 style="margin: 0; font-size: 18px; font-weight: 500">장바구니</h2><button type="button" onClick="{{ toggleCart }}" style="height: 44px; padding: 0; background: none; border: 0; color: #6A5561; font-size: 15px">닫기</button></div>
+<sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 16px; color: #6A5561">아직 담은 주얼리가 없습니다.</p></sc-if>
+<sc-if value="{{ cartHas }}" hint-placeholder-val="{{ false }}">
+<ul style="margin: 0; padding: 0; list-style: none; max-height: 300px; overflow-y: auto">
+<sc-for list="{{ cartRows }}" as="line" hint-placeholder-count="2"><li style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #E4D9DC"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 16px; font-weight: 500">{{line.name}}</span><span style="font-size: 14px; color: #6A5561">{{line.opt}}</span></span><span style="flex: none; display: flex; align-items: center; gap: 14px; font-size: 16px"><span>{{line.price}}원</span><button type="button" onClick="{{ line.remove }}" aria-label="{{line.removeLabel}}" style="height: 44px; padding: 0; background: none; border: 0; color: #6B2438; font-size: 14px">빼기</button></span></li></sc-for>
+</ul>
+<p style="margin: 0; padding-top: 16px; border-top: 1px solid #2C1A24; display: flex; align-items: baseline; justify-content: space-between; font-size: 16px"><span>합계</span><span style="font-size: 22px; font-weight: 500">{{cartTotal}}원</span></p>
+</sc-if>
+</div>
+</sc-if>
+</header>
+<section aria-label="LUMIEL 소개" style="position: relative; overflow: hidden; background: #E3C9CF; min-height: clamp(620px, 52vw, 860px); display: flex; flex-direction: column">
+<img class="hero-img" src="/_blob/ebe79a1684d28ad6db7a74b4aa05a7fd" alt="드롭 펜던트 목걸이와 티어드롭 귀걸이를 걸친 여성의 목선 일러스트" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 40%">
+<div class="hero-text" style="position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 40px 40px 64px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px">
+<h1 style="margin: 0; font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-weight: 400; font-size: clamp(42px, 5.3vw, 78px); line-height: 1.28; letter-spacing: -0.02em">목선 위에<br>가장 작은 빛</h1>
+<p style="margin: 0; max-width: 22em; font-size: 18px; line-height: 1.7">매일 걸치는 한 점부터 오래 간직할 한 점까지. 화면에서 먼저 걸쳐 보고 고르세요.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="#top" onClick="{{ nav.tryon }}" style="display: inline-flex; align-items: center; height: 56px; padding: 0 36px; background: #6B2438; color: #FFFFFF; font-size: 17px; font-weight: 500">가상 시착하기</a>
+<a href="#shop" style="display: inline-flex; align-items: center; height: 44px; font-size: 17px; font-weight: 500; border-bottom: 1px solid #2C1A24">신상품 보기</a>
+</div>
+</div>
+</section>
+
+<section id="shop" class="wrap" style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 104px 40px 120px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-weight: 400; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.3; letter-spacing: -0.01em">이번 시즌 신상품</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; border-bottom: 1px solid #E4D9DC">
+<div role="group" aria-label="카테고리" class="tabs" style="display: flex; flex-wrap: wrap; gap: 0 28px">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+<button type="button" onClick="{{ tab.pick }}" aria-pressed="{{ tab.on }}" style="height: 52px; padding: 0; background: none; border: 0; border-bottom: 2px solid {{tab.line}}; color: {{tab.color}}; font-size: 17px; font-weight: 500">{{tab.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="사진 종류" style="display: flex; align-items: center; gap: 20px">
+<button type="button" onClick="{{ still.pick }}" aria-pressed="{{ still.on }}" style="height: 52px; padding: 0; background: none; border: 0; border-bottom: 2px solid {{still.line}}; color: {{still.color}}; font-size: 15px">제품컷</button>
+<button type="button" onClick="{{ worn.pick }}" aria-pressed="{{ worn.on }}" style="height: 52px; padding: 0; background: none; border: 0; border-bottom: 2px solid {{worn.line}}; color: {{worn.color}}; font-size: 15px">착용컷</button>
+</div>
+</div>
+<div class="cards" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 56px 20px">
+<article style="display: {{show.solitaire}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.solitaire }}" aria-label="솔리테어 링 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/6ed68a82513d8e8cc3f31bab71689b55" alt="골드 솔리테어 링" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -57.5%; top: -30.4%; width: 250%; height: 240%; display: block"><img src="/_blob/ce1239ea3dd959b04f1baa2f483b2384" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/d26cec0cd02078a33f8451ef0dc6301a" alt="" draggable="false" style="position: absolute; left: 32%; top: 28.259%; width: 20.533%; height: 12.741%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.solitaire.toggle }}" aria-pressed="{{ like.solitaire.on }}" aria-label="솔리테어 링 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.solitaire.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.solitaire }}">솔리테어 링</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">골드</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">189,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.solitaire }}" aria-label="솔리테어 링 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+<article style="display: {{show.pendant}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.pendant }}" aria-label="드롭 펜던트 목걸이 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/531e890f4c9453bb2b5df21c27ac11d2" alt="골드 드롭 펜던트 목걸이" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -33.333%; top: -60%; width: 166.667%; height: 160%; display: block"><img src="/_blob/9a1fab0c098473f65993ae0930f9f656" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/3d46253c759865cb489da8723fbb5363" alt="" draggable="false" style="position: absolute; left: 17.267%; top: 51.222%; width: 68.733%; height: 43.111%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.pendant.toggle }}" aria-pressed="{{ like.pendant.on }}" aria-label="드롭 펜던트 목걸이 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.pendant.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.pendant }}">드롭 펜던트 목걸이</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">골드</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">149,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.pendant }}" aria-label="드롭 펜던트 목걸이 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+<article style="display: {{show.hoop}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.hoop }}" aria-label="미니 후프 귀걸이 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/75a19fe906943e81da715635199f9b93" alt="실버 미니 후프 귀걸이" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -25%; top: 0%; width: 277.778%; height: 266.667%; display: block"><img src="/_blob/9a1fab0c098473f65993ae0930f9f656" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/e43bbc36a712056cb0f1ba798b4857c6" alt="" draggable="false" style="position: absolute; left: 19.2%; top: 7.407%; width: 9.244%; height: 14.074%; pointer-events: none"><img src="/_blob/2f6515fce67c0874af4501463a433ad7" alt="" draggable="false" style="position: absolute; left: 73.422%; top: 7.296%; width: 7.378%; height: 8.778%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.hoop.toggle }}" aria-pressed="{{ like.hoop.on }}" aria-label="미니 후프 귀걸이 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.hoop.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.hoop }}">미니 후프 귀걸이</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">실버</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">68,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.hoop }}" aria-label="미니 후프 귀걸이 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+<article style="display: {{show.bangle}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.bangle }}" aria-label="참 뱅글 팔찌 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/b57fdc67f2c0bca68538fc911a4cfa61" alt="로즈골드 참 뱅글 팔찌" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -19.643%; top: -71.429%; width: 178.571%; height: 171.429%; display: block"><img src="/_blob/ce1239ea3dd959b04f1baa2f483b2384" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/62495351bcc6b77c58cca6d95c9f43b6" alt="" draggable="false" style="position: absolute; left: 23.933%; top: 81.111%; width: 28.267%; height: 17.889%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.bangle.toggle }}" aria-pressed="{{ like.bangle.on }}" aria-label="참 뱅글 팔찌 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.bangle.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.bangle }}">참 뱅글 팔찌</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">로즈골드</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">85,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.bangle }}" aria-label="참 뱅글 팔찌 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+<article style="display: {{show.twist}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.twist }}" aria-label="트위스트 밴드 링 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/7fe7b25b0b2c7a00643518da509472ae" alt="실버 트위스트 밴드 링" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -57.5%; top: -30.4%; width: 250%; height: 240%; display: block"><img src="/_blob/ce1239ea3dd959b04f1baa2f483b2384" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/c8afaddbb881168c5252020f5c1246d2" alt="" draggable="false" style="position: absolute; left: 32%; top: 27.963%; width: 19.333%; height: 13.037%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.twist.toggle }}" aria-pressed="{{ like.twist.on }}" aria-label="트위스트 밴드 링 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.twist.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.twist }}">트위스트 밴드 링</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">실버</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">79,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.twist }}" aria-label="트위스트 밴드 링 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+<article style="display: {{show.pearl}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.pearl }}" aria-label="진주 목걸이 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/a531cff892c0a83e87ceb553258003ba" alt="진주 목걸이" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -33.333%; top: -60%; width: 166.667%; height: 160%; display: block"><img src="/_blob/9a1fab0c098473f65993ae0930f9f656" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/bfd4f73d5ca047f9e12ad64fd99d13b1" alt="" draggable="false" style="position: absolute; left: 14%; top: 50%; width: 72%; height: 42.333%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.pearl.toggle }}" aria-pressed="{{ like.pearl.on }}" aria-label="진주 목걸이 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.pearl.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.pearl }}">진주 목걸이</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">담수 진주</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">129,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.pearl }}" aria-label="진주 목걸이 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+<article style="display: {{show.drop}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.drop }}" aria-label="티어드롭 귀걸이 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/7f9aa3458ded7e83aa1150dca9b2dcc2" alt="로즈골드 티어드롭 귀걸이" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -25%; top: 0%; width: 277.778%; height: 266.667%; display: block"><img src="/_blob/9a1fab0c098473f65993ae0930f9f656" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/42aa4c7cb8585328d05f9202adf6b454" alt="" draggable="false" style="position: absolute; left: 19.867%; top: 8.815%; width: 10.8%; height: 13.185%; pointer-events: none"><img src="/_blob/d32b33b8273eab56851ae2010d5282fd" alt="" draggable="false" style="position: absolute; left: 69.333%; top: 8.815%; width: 10.8%; height: 13.185%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.drop.toggle }}" aria-pressed="{{ like.drop.on }}" aria-label="티어드롭 귀걸이 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.drop.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.drop }}">티어드롭 귀걸이</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">로즈골드</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">92,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.drop }}" aria-label="티어드롭 귀걸이 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+<article style="display: {{show.beads}}; flex-direction: column; gap: 14px; min-width: 0">
+<div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #DCCFD3">
+<a href="#top" onClick="{{ open.beads }}" aria-label="볼 체인 팔찌 자세히 보기" style="position: absolute; inset: 0; display: block">
+<img src="/_blob/5463f234b17d7d64929e9943b302c104" alt="골드 볼 체인 팔찌" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{stillOn}}">
+<span style="position: absolute; inset: 0; opacity: {{wornOn}}"><span style="position: absolute; left: -19.643%; top: -71.429%; width: 178.571%; height: 171.429%; display: block"><img src="/_blob/ce1239ea3dd959b04f1baa2f483b2384" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="/_blob/95cf85a6a858a4bf721e365231bfd15b" alt="" draggable="false" style="position: absolute; left: 24.733%; top: 83.611%; width: 27.533%; height: 12.833%; pointer-events: none"></span></span>
+</a>
+<button type="button" onClick="{{ like.beads.toggle }}" aria-pressed="{{ like.beads.on }}" aria-label="볼 체인 팔찌 찜하기" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: rgba(252,250,250,.88); border: 0; border-radius: 50%; color: #6B2438; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{like.beads.fill}}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.2C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.3z"></path></svg></button>
+</div>
+<div class="card-row" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500; line-height: 1.5"><a href="#top" onClick="{{ open.beads }}">볼 체인 팔찌</a></h3>
+<p style="margin: 0; font-size: 14px; color: #6A5561">골드</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">74,000원</p>
+</div>
+<a href="#top" onClick="{{ wear.beads }}" aria-label="볼 체인 팔찌 시착해 보기" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; border: 1px solid #6B2438; color: #6B2438; font-size: 15px; font-weight: 500">시착</a>
+</div>
+</article>
+</div>
+</section>
+
+<section aria-label="가상 시착" style="background: #F1E7E9">
+<div class="flush" style="max-width: 1680px; margin: 0 auto; box-sizing: border-box; padding: 0 max(40px, calc(50% - 640px)) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 80px">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="position: relative; width: 100%; aspect-ratio: 5 / 6; overflow: hidden; background: #DCCFD3">
+<img src="/_blob/9a1fab0c098473f65993ae0930f9f656" alt="목과 귀가 보이는 정면 모델 일러스트" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; opacity: {{mini.pendant.o}}"><img src="/_blob/3d46253c759865cb489da8723fbb5363" alt="" draggable="false" style="position: absolute; left: 17.267%; top: 51.222%; width: 68.733%; height: 43.111%; pointer-events: none"></div>
+<div style="position: absolute; inset: 0; opacity: {{mini.pearl.o}}"><img src="/_blob/bfd4f73d5ca047f9e12ad64fd99d13b1" alt="" draggable="false" style="position: absolute; left: 14%; top: 50%; width: 72%; height: 42.333%; pointer-events: none"></div>
+<div style="position: absolute; inset: 0; opacity: {{mini.drop.o}}"><img src="/_blob/af216218c9768e264446bfeb1e2d607f" alt="" draggable="false" style="position: absolute; left: 19.867%; top: 8.815%; width: 10.8%; height: 13.185%; pointer-events: none"><img src="/_blob/ec369573ebdbfe1655c8717633a19e98" alt="" draggable="false" style="position: absolute; left: 69.333%; top: 8.815%; width: 10.8%; height: 13.185%; pointer-events: none"></div>
+<div style="position: absolute; inset: 0; opacity: {{mini.hoop.o}}"><img src="/_blob/4ada9c69e2b10389dd561d4d7d23a4d7" alt="" draggable="false" style="position: absolute; left: 19.2%; top: 7.407%; width: 9.244%; height: 14.074%; pointer-events: none"><img src="/_blob/01600c93278f1bfa1114a5050fc51601" alt="" draggable="false" style="position: absolute; left: 73.422%; top: 7.296%; width: 7.378%; height: 8.778%; pointer-events: none"></div>
+</div>
+</div>
+<div class="pad" style="flex: 1 1 440px; min-width: 0; padding: 72px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.32; letter-spacing: -0.01em">고르기 전에<br>먼저 걸쳐 보세요</h2>
+<p style="margin: 0; max-width: 27em; font-size: 17px; line-height: 1.75">아래 주얼리를 누르면 모델에게 바로 걸쳐집니다. 내 사진을 올리면 귓불과 목에 점 세 개를 맞추는 것만으로 크기와 각도가 함께 맞춰집니다.</p>
+</div>
+<div role="group" aria-label="걸쳐 볼 주얼리" style="align-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px">
+<button type="button" onClick="{{ mini.pendant.toggle }}" aria-pressed="{{ mini.pendant.on }}" style="display: flex; align-items: center; gap: 14px; padding: 8px; background: #FCFAFA; border: 1px solid {{mini.pendant.line}}; color: #2C1A24; text-align: left; min-width: 0"><img src="/_blob/531e890f4c9453bb2b5df21c27ac11d2" alt="" style="width: 64px; height: 80px; object-fit: cover; flex: none"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 500; line-height: 1.4">드롭 펜던트 목걸이</span><span style="font-size: 14px; color: #6B2438; min-height: 22px">{{mini.pendant.label}}</span></span></button>
+<button type="button" onClick="{{ mini.pearl.toggle }}" aria-pressed="{{ mini.pearl.on }}" style="display: flex; align-items: center; gap: 14px; padding: 8px; background: #FCFAFA; border: 1px solid {{mini.pearl.line}}; color: #2C1A24; text-align: left; min-width: 0"><img src="/_blob/a531cff892c0a83e87ceb553258003ba" alt="" style="width: 64px; height: 80px; object-fit: cover; flex: none"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 500; line-height: 1.4">진주 목걸이</span><span style="font-size: 14px; color: #6B2438; min-height: 22px">{{mini.pearl.label}}</span></span></button>
+<button type="button" onClick="{{ mini.drop.toggle }}" aria-pressed="{{ mini.drop.on }}" style="display: flex; align-items: center; gap: 14px; padding: 8px; background: #FCFAFA; border: 1px solid {{mini.drop.line}}; color: #2C1A24; text-align: left; min-width: 0"><img src="/_blob/7f9aa3458ded7e83aa1150dca9b2dcc2" alt="" style="width: 64px; height: 80px; object-fit: cover; flex: none"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 500; line-height: 1.4">티어드롭 귀걸이</span><span style="font-size: 14px; color: #6B2438; min-height: 22px">{{mini.drop.label}}</span></span></button>
+<button type="button" onClick="{{ mini.hoop.toggle }}" aria-pressed="{{ mini.hoop.on }}" style="display: flex; align-items: center; gap: 14px; padding: 8px; background: #FCFAFA; border: 1px solid {{mini.hoop.line}}; color: #2C1A24; text-align: left; min-width: 0"><img src="/_blob/75a19fe906943e81da715635199f9b93" alt="" style="width: 64px; height: 80px; object-fit: cover; flex: none"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 500; line-height: 1.4">미니 후프 귀걸이</span><span style="font-size: 14px; color: #6B2438; min-height: 22px">{{mini.hoop.label}}</span></span></button>
+</div>
+<a href="#top" onClick="{{ tryPhoto }}" style="display: inline-flex; align-items: center; height: 56px; padding: 0 36px; background: #6B2438; color: #FFFFFF; font-size: 17px; font-weight: 500">내 사진으로 시착하기</a>
+</div>
+</div>
+</section>
+
+<section aria-label="스타일링" style="background: #DDE3E8">
+<div class="flush" style="max-width: 1680px; margin: 0 auto; box-sizing: border-box; padding: 0 0 0 max(40px, calc(50% - 640px)); display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 0 80px">
+<div class="pad" style="flex: 1 1 400px; min-width: 0; padding: 72px 0; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.32; letter-spacing: -0.01em">진주 곁에는<br>은빛 후프를</h2>
+<p style="margin: 0; max-width: 25em; font-size: 17px; line-height: 1.75">알이 고른 담수 진주 한 줄에 귓불을 감싸는 작은 링. 차가운 은빛이 진주의 결을 또렷하게 살려 줍니다.</p>
+</div>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #B4BFC8">
+<a href="#top" onClick="{{ open.pearl }}" style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #B4BFC8; font-size: 17px"><span style="font-weight: 500">진주 목걸이</span><span>129,000원</span></a>
+<a href="#top" onClick="{{ open.hoop }}" style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #B4BFC8; font-size: 17px"><span style="font-weight: 500">미니 후프 귀걸이</span><span>68,000원</span></a>
+</div>
+<a href="#top" onClick="{{ wearSet }}" style="align-self: flex-start; display: inline-flex; align-items: center; height: 44px; font-size: 17px; font-weight: 500; border-bottom: 1px solid #2C1A24">이 조합으로 시착하기</a>
+</div>
+<div style="flex: 1 1 560px; min-width: 0"><img src="/_blob/588c50921fb3722ec9fb4b0781b23889" alt="진주 목걸이와 미니 후프 귀걸이를 걸친 여성의 옆모습 일러스트" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover"></div>
+</div>
+</section>
+
+<section id="gift" class="wrap" style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 112px 40px 120px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 80px">
+<h2 style="flex: 1 1 380px; margin: 0; font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-weight: 400; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.35; letter-spacing: -0.01em">마음을 전하는 날<br>어울리는 한 점</h2>
+<div style="flex: 1.4 1 480px; min-width: 0; display: flex; flex-direction: column; border-bottom: 1px solid #CDBBC1">
+<a href="#top" onClick="{{ open.solitaire }}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 26px 0; border-top: 1px solid #CDBBC1"><span style="font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-size: 26px; line-height: 1.4">기념일을 위한 선물</span><span style="display: flex; align-items: center; gap: 16px; font-size: 16px">솔리테어 링<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a href="#top" onClick="{{ open.pendant }}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 26px 0; border-top: 1px solid #CDBBC1"><span style="font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-size: 26px; line-height: 1.4">생일 축하 선물</span><span style="display: flex; align-items: center; gap: 16px; font-size: 16px">드롭 펜던트 목걸이<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a href="#top" onClick="{{ open.twist }}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 26px 0; border-top: 1px solid #CDBBC1"><span style="font-family: 'Gowun Batang', 'Nanum Myeongjo', serif; font-size: 26px; line-height: 1.4">나에게 주는 선물</span><span style="display: flex; align-items: center; gap: 16px; font-size: 16px">트위스트 밴드 링<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</section>
+
+<footer style="background: #2C1A24; color: #F3E9EC">
+<div class="wrap" style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 64px 40px 48px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px 48px">
+<span style="font-family: Marcellus, 'Gowun Batang', serif; font-size: 30px; letter-spacing: 0.2em; line-height: 1.2">LUMIEL</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 16px; font-weight: 500">배송</h2><p style="margin: 0; font-size: 15px; color: #CDBBC2">[배송 기간과 배송비]</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 16px; font-weight: 500">교환·반품</h2><p style="margin: 0; font-size: 15px; color: #CDBBC2">[교환·반품 기간과 조건]</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 16px; font-weight: 500">보증·수리</h2><p style="margin: 0; font-size: 15px; color: #CDBBC2">[보증 기간과 수리 정책]</p></div>
+</div>
+<div style="padding-top: 24px; border-top: 1px solid rgba(243,233,236,0.2); display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #CDBBC2">
+<p style="margin: 0">상호 [상호명] · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업신고 [신고번호]</p>
+<p style="margin: 0">주소 [사업장 주소] · 고객센터 [전화번호] · 이메일 [이메일 주소]</p>
+</div>
+</div>
+</footer>
+</sc-if>
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}"><dc-import name="Detail" open-id="{{ openId }}" cart="{{ cart }}" on-cart="{{ onCart }}" on-nav="{{ onNav }}" hint-size="100%,2200px"></dc-import></sc-if>
+<sc-if value="{{ isTryOn }}" hint-placeholder-val="{{ false }}"><dc-import name="TryOn" wear="{{ wearIds }}" wear-metal="{{ wearMetal }}" start-mode="{{ wearMode }}" cart="{{ cart }}" on-cart="{{ onCart }}" on-nav="{{ onNav }}" hint-size="100%,1130px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4583}}'>
+class Component extends DCLogic {
+state = { screen: 'home', at: 'top', visit: 0, openId: 'solitaire', wear: null, wearMetal: null, wearMode: 'model', filter: 'all', view: 'still', liked: [], mini: { necklace: 'pendant', earring: 'drop' }, cart: [] };
+items = [
+{ id: 'solitaire', name: '솔리테어 링', kind: 'ring', metal: 'gold', price: 189000, desc: '한 알의 스톤을 높이 올려 세팅한 가장 기본적인 반지입니다. 매일 끼기 좋은 얇은 밴드로 만들었습니다.' },
+{ id: 'pendant', name: '드롭 펜던트 목걸이', kind: 'necklace', metal: 'gold', price: 149000, desc: '물방울 모양 펜던트가 쇄골 아래로 가볍게 떨어지는 목걸이입니다.' },
+{ id: 'hoop', name: '미니 후프 귀걸이', kind: 'earring', metal: 'white', price: 68000, desc: '귓불에 붙듯이 감기는 작은 링 귀걸이입니다. 다른 귀걸이와 겹쳐 착용하기 좋습니다.' },
+{ id: 'bangle', name: '참 뱅글 팔찌', kind: 'bracelet', metal: 'rose', price: 85000, desc: '둥근 참 하나가 달린 단단한 뱅글 팔찌입니다.' },
+{ id: 'twist', name: '트위스트 밴드 링', kind: 'ring', metal: 'white', price: 79000, desc: '두 줄을 꼬아 만든 밴드 반지입니다. 스톤 없이 결만으로 빛을 냅니다.' },
+{ id: 'pearl', name: '진주 목걸이', kind: 'necklace', metal: 'white', price: 129000, desc: '알이 고른 담수 진주를 한 줄로 엮은 목걸이입니다.' },
+{ id: 'drop', name: '티어드롭 귀걸이', kind: 'earring', metal: 'rose', price: 92000, desc: '걸을 때마다 흔들리는 물방울 모양 드롭 귀걸이입니다.' },
+{ id: 'beads', name: '볼 체인 팔찌', kind: 'bracelet', metal: 'gold', price: 74000, desc: '작은 볼을 이어 만든 체인 팔찌입니다. 손목에 가볍게 감깁니다.' }
+];
+load(k, d) { try { return JSON.parse(localStorage.getItem('lumiel.' + k)) ?? d; } catch (e) { return d; } }
+save(k, v) { try { localStorage.setItem('lumiel.' + k, JSON.stringify(v)); } catch (e) {} }
+won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+savedCart() { const c = this.load('cart', []); return Array.isArray(c) ? c.filter((i) => i && this.items.some((p) => p.id === i.id)) : []; }
+cartNow() { return this.props.cart || this.state.cart; }
+putCart(c) { this.setState({ cart: c }); this.save('cart', c); if (this.props.onCart) this.props.onCart(c); }
+cartVals() {
+const cart = this.cartNow(), find = (id) => this.items.find((p) => p.id === id);
+return {
+cartCount: cart.length, cartLabel: '장바구니, ' + cart.length + '개 담김', cartOpen: !!this.state.cartOpen, cartEmpty: !cart.length, cartHas: cart.length > 0,
+toggleCart: () => this.setState({ cartOpen: !this.state.cartOpen }),
+cartTotal: this.won(cart.reduce((a, c) => a + find(c.id).price, 0)),
+cartRows: cart.map((c, i) => ({ name: find(c.id).name, opt: c.opt, price: this.won(find(c.id).price), removeLabel: find(c.id).name + ' 빼기', remove: () => this.putCart(cart.filter((x, j) => j !== i)) }))
+};
+}
+linkVals() {
+const up = this.go ? (s, d) => this.go(s, d) : this.props.onNav, to = (screen, data) => (e) => { if (!up) { this.save('go', data); return; } if (e && e.preventDefault) e.preventDefault(); up(screen, data); };
+const cat = (k) => to('home', { at: 'shop', filter: k });
+return {
+href: { home: up ? '#top' : 'Main.dc.html', shop: this.go ? '#shop' : up ? '#top' : 'Main.dc.html', tryon: up ? '#top' : 'TryOn.dc.html' },
+nav: { home: to('home', { at: 'top' }), shop: to('home', { at: 'shop' }), tryon: to('tryon', { wear: null }), ring: cat('ring'), necklace: cat('necklace'), earring: cat('earring'), bracelet: cat('bracelet') }
+};
+}
+componentDidMount() {
+const from = this.load('go', null) || {};
+this.save('go', null);
+this.setState({ cart: this.savedCart(), liked: this.load('liked', []), filter: from.filter || 'all' });
+}
+componentDidUpdate() {
+if ((this.seen || 0) === this.state.visit) return;
+this.seen = this.state.visit;
+const show = () => { const el = document.getElementById(this.state.at) || document.getElementById('top'); if (el) el.scrollIntoView(); };
+show(); setTimeout(show, 80);
+}
+go(screen, d) {
+const st = this.state;
+this.setState({ screen: screen, at: d.at || 'top', visit: st.visit + 1, cartOpen: false, filter: d.filter || (d.at === 'top' ? 'all' : st.filter), openId: d.id || st.openId, wear: d.wear || null, wearMetal: d.wearMetal || null, wearMode: d.mode || 'model' });
+}
+renderVals() {
+const st = this.state, W = '#6B2438', no = 'transparent';
+const show = {}, open = {}, wear = {}, like = {}, mini = {};
+this.items.forEach((p) => {
+const on = st.liked.includes(p.id);
+show[p.id] = st.filter === 'all' || st.filter === p.kind ? 'flex' : 'none';
+open[p.id] = () => this.go('detail', { id: p.id });
+wear[p.id] = () => this.go('tryon', { wear: [p.id], wearMetal: p.metal });
+like[p.id] = { on: on, fill: on ? W : 'none', toggle: () => { const liked = on ? st.liked.filter((i) => i !== p.id) : st.liked.concat(p.id); this.save('liked', liked); this.setState({ liked: liked }); } };
+const sel = st.mini[p.kind] === p.id;
+mini[p.id] = { on: sel, o: sel ? 1 : 0, line: sel ? W : '#D3C2C7', label: sel ? '착용 중' : '', toggle: () => this.setState({ mini: { ...st.mini, [p.kind]: sel ? null : p.id } }) };
+});
+const seg = (v) => ({ on: st.view === v, line: st.view === v ? W : no, color: st.view === v ? '#2C1A24' : '#6A5561', pick: () => this.setState({ view: v }) });
+return {
+...this.cartVals(), ...this.linkVals(), show: show, open: open, wear: wear, like: like, mini: mini,
+isHome: st.screen === 'home', isDetail: st.screen === 'detail', isTryOn: st.screen === 'tryon',
+openId: st.openId, wearIds: st.wear, wearMetal: st.wearMetal, wearMode: st.wearMode, cart: st.cart,
+onNav: (screen, d) => this.go(screen, d || {}), onCart: (cart) => this.setState({ cart: cart }),
+wearSet: () => this.go('tryon', { wear: ['pearl', 'hoop'], wearMetal: 'white' }),
+tryPhoto: () => this.go('tryon', { wear: [st.mini.necklace, st.mini.earring].filter(Boolean), wearMetal: 'gold', mode: 'photo' }),
+stillOn: st.view === 'still' ? 1 : 0, wornOn: st.view === 'worn' ? 1 : 0,
+still: seg('still'), worn: seg('worn'),
+tabs: [['all', '전체'], ['ring', '반지'], ['necklace', '목걸이'], ['earring', '귀걸이'], ['bracelet', '팔찌']].map((t) => ({
+label: t[1], on: st.filter === t[0], line: st.filter === t[0] ? W : no, color: st.filter === t[0] ? '#2C1A24' : '#6A5561', pick: () => this.setState({ filter: t[0] })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+bust_light 2000x2400 97kb
+bust_light 38kb
+bust_medium 2000x2400 102kb
+bust_medium 33kb
+bust_deep 2000x2400 229kb
+bust_deep 60kb
+hand_light 2000x2400 101kb
+hand_light 34kb
+hand_medium 2000x2400 109kb
+hand_medium 36kb
+hand_deep 2000x2400 178kb
+hand_deep 52kb
+hero 3200x1800 136kb
+hero 31kb
+profile 2200x2200 135kb
+profile 34kb
+done elsewhere l_pearl
+done elsewhere l_pearl
+done elsewhere l_solitaire_gold
+done elsewhere l_solitaire_gold
+done elsewhere l_solitaire_white
+done elsewhere l_solitaire_white
+done elsewhere l_solitaire_rose
+done elsewhere l_solitaire_rose
+done elsewhere l_twist_gold
+done elsewhere l_twist_gold
+done elsewhere l_twist_white
+done elsewhere l_twist_white
+done elsewhere l_twist_rose
+done elsewhere l_twist_rose
+done elsewhere l_bangle_gold
+done elsewhere l_bangle_gold
+done elsewhere l_bangle_white
+done elsewhere l_bangle_white
+done elsewhere l_bangle_rose
+done elsewhere l_bangle_rose
+done elsewhere l_beads_gold
+done elsewhere l_beads_gold
+done elsewhere l_beads_white
+done elsewhere l_beads_white
+done elsewhere l_beads_rose
+done elsewhere l_beads_rose
+done elsewhere l_pendant_gold
+done elsewhere l_pendant_gold
+done elsewhere l_pendant_white
+done elsewhere l_pendant_white
+done elsewhere l_pendant_rose
+done elsewhere l_pendant_rose
+done elsewhere l_drop_gold_L
+done elsewhere l_drop_gold_L
+done elsewhere l_drop_gold_R
+done elsewhere l_drop_gold_R
+done elsewhere l_drop_white_L
+done elsewhere l_drop_white_L
+done elsewhere l_drop_white_R
+done elsewhere l_drop_white_R
+done elsewhere l_drop_rose_L
+done elsewhere l_drop_rose_L
+done elsewhere l_drop_rose_R
+done elsewhere l_drop_rose_R
+done elsewhere l_hoop_gold_L
+done elsewhere l_hoop_gold_L
+done elsewhere l_hoop_gold_R
+done elsewhere l_hoop_gold_R
+done elsewhere l_hoop_white_L
+done elsewhere l_hoop_white_L
+done elsewhere l_hoop_white_R
+done elsewhere l_hoop_white_R
+done elsewhere l_hoop_rose_L
+done elsewhere l_hoop_rose_L
+done elsewhere l_hoop_rose_R
+done elsewhere l_hoop_rose_R
+done elsewhere p_solitaire
+done elsewhere p_twist
+done elsewhere p_pearl
+done elsewhere p_drop
+done elsewhere p_bangle
+done elsewhere p_beads
+done elsewhere p_hoop
+done elsewhere p_pendant

@@ -1,0 +1,7 @@
+# 배포에 필요 없는 디자인 작업 파일과, 절대 올리면 안 되는 키 파일
+/design
+/.claude
+/supabase
+.env*
+/.next
+/node_modules

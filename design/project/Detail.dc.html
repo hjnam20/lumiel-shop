@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>새 디자인 상품 상세</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Noto+Sans+KR:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFDFC}
+a{color:#2B2220;text-decoration:none}a:hover{color:#8A5A4C}
+button,input{font-family:inherit;font-weight:inherit;letter-spacing:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid #2B2220;outline-offset:3px}
+.shot img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.035)}
+.dark:hover{background:#4A3A36!important}.line:hover{background:#F7EDEA!important}
+@media (max-width:760px){
+.top nav{order:3;width:100%;justify-content:space-between}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.buy{padding:36px 24px 56px!important}
+}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}.shot:hover img{transform:none}}
+</style>
+</helmet>
+<div id="top" style="font-family: 'Noto Sans KR', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.01em; color: #2B2220; background: #FFFDFC; font-size: 15px; line-height: 1.8; word-break: keep-all">
+
+<header class="top" style="box-sizing: border-box; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px">
+<nav aria-label="주요 메뉴" style="flex: 1 1 0; display: flex; gap: 32px; font-size: 14px; white-space: nowrap">
+<a href="Home.dc.html" style="line-height: 44px">주얼리</a>
+<a href="TryOn.dc.html" style="line-height: 44px">가상 착용</a>
+<a href="Home.dc.html" style="line-height: 44px">선물</a>
+</nav>
+<a href="Home.dc.html" style="font-family: 'Italiana', 'Noto Sans KR', serif; font-size: 32px; letter-spacing: 0.2em; line-height: 44px; margin-right: -0.2em">LUMIEL</a>
+<div style="flex: 1 1 0; display: flex; justify-content: flex-end; gap: 4px">
+<button type="button" aria-label="검색" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: inherit; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.2 16.2L21 21"></path></svg></button>
+<button type="button" aria-label="{{cartLabel}}" style="height: 44px; padding: 0 0 0 10px; background: none; border: 0; color: inherit; display: flex; align-items: center; gap: 7px; font-size: 14px"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>{{cartCount}}</span></button>
+</div>
+</header>
+
+<main style="display: flex; flex-wrap: wrap; align-items: flex-start">
+<section aria-label="상품 사진" style="flex: 1.4 1 520px; min-width: 0">
+<div style="aspect-ratio: 4 / 5; overflow: hidden; background: #F1E4DF"><img src="{{main.src}}" alt="{{main.alt}}" style="display: block; max-width: none; width: {{main.width}}; transform: translateX({{main.shift}})"></div>
+<div role="group" aria-label="다른 각도" style="display: flex; gap: 4px; padding: 4px 0 0">
+<sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
+<button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" aria-label="{{v.label}}" style="flex: 0 1 132px; min-width: 0; padding: 0 0 7px; background: none; border: 0; border-bottom: 1px solid {{v.line}}"><span style="display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #F1E4DF"><img src="{{v.src}}" alt="" style="display: block; max-width: none; width: {{v.width}}; transform: translateX({{v.shift}})"></span></button>
+</sc-for>
+</div>
+</section>
+
+<section class="buy" aria-label="상품 선택" style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: 40px clamp(24px, 6vw, 88px) 72px; display: flex; flex-direction: column">
+<nav aria-label="현재 위치" style="font-size: 14px; color: #6A5953; display: flex; gap: 8px"><a href="Home.dc.html" style="line-height: 44px; color: #6A5953">홈</a><span aria-hidden="true" style="line-height: 44px">/</span><span style="line-height: 44px">{{kindLabel}}</span></nav>
+<h1 style="margin: 14px 0 0; font-weight: 200"><span lang="en" style="display: block; font-family: 'Italiana', 'Noto Sans KR', serif; font-weight: 400; font-size: clamp(54px, 5.4vw, 80px); line-height: 0.98; letter-spacing: -0.015em">{{en}}</span><span style="display: block; margin-top: 18px; font-size: 22px; line-height: 1.5; letter-spacing: -0.02em">{{name}}</span></h1>
+<p style="margin: 8px 0 0; font-size: 17px; letter-spacing: 0.01em">{{price}}원</p>
+<p style="margin: 20px 0 0; max-width: 28em; color: #6A5953">{{desc}}</p>
+
+<sc-if value="{{ hasMetal }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #EEE2DE">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 400">소재</span><span style="color: #6A5953">{{metalLabel}}</span></div>
+<div role="group" aria-label="소재" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 0 26px">
+<sc-for list="{{ metals }}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="height: 48px; padding: 0; background: none; border: 0; color: {{m.color}}; font-size: 14px; display: flex; align-items: center; gap: 9px"><span aria-hidden="true" style="box-sizing: border-box; width: 26px; height: 26px; padding: 3px; border: 1px solid {{m.ring}}; border-radius: 50%"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{m.fill}}"></span></span>{{m.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRing }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #EEE2DE">
+<div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px"><span id="size-label" style="font-weight: 400">사이즈</span><button type="button" onClick="{{ toggleGuide }}" aria-expanded="{{ guideOpen }}" style="height: 44px; padding: 0; background: none; border: 0; color: #6A5953; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{guideText}}</button></div>
+<div role="group" aria-labelledby="size-label" style="margin-top: 4px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ sizes }}" as="z" hint-placeholder-count="5">
+<button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="height: 48px; padding: 0; background: {{z.bg}}; border: 1px solid {{z.line}}; color: {{z.color}}; font-size: 14px">{{z.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{ sizeError }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 10px 0 0; font-size: 14px; font-weight: 400; color: #A3352B">사이즈를 선택해 주세요.</p>
+</sc-if>
+<sc-if value="{{ guideOpen }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 14px; padding: 18px 20px 20px; background: #F9F1EE; font-size: 14px">
+<p style="margin: 0 0 10px; text-wrap: balance">잘 맞는 반지의 안쪽 지름을 재거나, 손가락에 실을 감아 둘레를 재 보세요.</p>
+<div role="table" aria-label="사이즈 표">
+<div role="row" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 0; font-weight: 400"><span role="columnheader">호수</span><span role="columnheader">안쪽 지름</span><span role="columnheader">둘레</span></div>
+<sc-for list="{{ guide }}" as="g" hint-placeholder-count="5">
+<div role="row" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 0; border-top: 1px solid #E9D9D3"><span role="cell">{{g.no}}호</span><span role="cell">약 {{g.dia}}mm</span><span role="cell">약 {{g.len}}mm</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="margin-top: 24px; padding: 10px 0; border-top: 1px solid #EEE2DE; font-size: 14px">
+<sc-if value="{{ canEngrave }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ engraveOn }}" onChange="{{ toggleEngrave }}" style="width: 18px; height: 18px; margin: 0; accent-color: #2B2220"><span style="flex: 1">각인 추가</span><span style="color: #6A5953">[추가 금액]</span></label>
+<sc-if value="{{ engraveOn }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 2px 0 12px 30px">
+<label for="engrave" style="display: block; color: #6A5953">새길 문구 (10자까지)</label>
+<div style="display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #2B2220"><input id="engrave" type="text" value="{{ engraveText }}" onChange="{{ setEngrave }}" style="flex: 1; min-width: 0; height: 44px; padding: 0; background: none; border: 0; color: #2B2220; font-size: 16px"><span style="color: #6A5953">{{engraveCount}}/10</span></div>
+</div>
+</sc-if>
+</sc-if>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ giftOn }}" onChange="{{ toggleGift }}" style="width: 18px; height: 18px; margin: 0; accent-color: #2B2220"><span style="flex: 1">선물 포장</span><span style="color: #6A5953">[추가 금액]</span></label>
+</div>
+
+<div style="padding: 16px 0 24px; border-top: 1px solid #EEE2DE; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div role="group" aria-label="수량" style="display: flex; align-items: center; margin-left: -14px">
+<button type="button" onClick="{{ less }}" aria-label="수량 줄이기" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: {{lessColor}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+<span aria-live="polite" style="min-width: 24px; text-align: center">{{qty}}</span>
+<button type="button" onClick="{{ more }}" aria-label="수량 늘리기" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: {{moreColor}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<div style="display: flex; align-items: baseline; gap: 14px"><span style="font-size: 14px; color: #6A5953">합계</span><span style="font-size: 21px">{{total}}원</span></div>
+</div>
+
+<button type="button" class="dark" onClick="{{ addToCart }}" style="height: 58px; padding: 0 20px; background: #2B2220; color: #FFFDFC; border: 0; font-size: 15px; letter-spacing: 0.02em">장바구니 담기</button>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="line" onClick="{{ buyNow }}" style="height: 54px; padding: 0 12px; background: #FFFDFC; color: #2B2220; border: 1px solid #2B2220; font-size: 14px">바로 구매</button>
+<a class="line" href="TryOn.dc.html" style="box-sizing: border-box; height: 54px; padding: 0 12px; background: #FFFDFC; border: 1px solid #2B2220; font-size: 14px; display: flex; align-items: center; justify-content: center">착용해 보기</a>
+</div>
+<div role="status" style="font-size: 14px">
+<sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; padding: 14px 18px; background: #F9F1EE"><span style="display: block; font-weight: 400">{{noticeTitle}}</span><span style="display: block; color: #6A5953">{{noticeText}}</span></div>
+</sc-if>
+</div>
+</section>
+</main>
+
+<section style="margin-top: 120px; background: #F4E6E1; display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 1 1 520px; min-width: 0; aspect-ratio: 1 / 1; max-height: 760px; overflow: hidden"><img src="{{close.src}}" alt="{{close.alt}}" style="display: block; max-width: none; width: {{close.width}}; transform: translate({{close.shift}}, -10%)"></div>
+<div style="flex: 1 1 420px; min-width: 0; box-sizing: border-box; padding: 72px clamp(24px, 8vw, 116px); display: flex; flex-direction: column; justify-content: center">
+<h2 style="margin: 0; font-weight: 200"><span lang="en" style="display: block; font-family: 'Italiana', 'Noto Sans KR', serif; font-weight: 400; font-size: clamp(54px, 5.6vw, 84px); line-height: 0.95; letter-spacing: -0.015em">Details</span><span style="display: block; margin-top: 22px; font-size: 24px; line-height: 1.5; letter-spacing: -0.02em">제품 정보</span></h2>
+<dl style="margin: 28px 0 0; border-bottom: 1px solid #D9BFB7; font-size: 14px">
+<sc-for list="{{ specs }}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 20px; padding: 14px 0; border-top: 1px solid #D9BFB7"><dt style="flex: 0 0 84px; font-weight: 400">{{s.k}}</dt><dd style="margin: 0; min-width: 0">{{s.v}}</dd></div>
+</sc-for>
+</dl>
+</div>
+</section>
+
+<section aria-label="구매 안내" style="box-sizing: border-box; max-width: 960px; margin: 0 auto; padding: 112px 24px 0">
+<div style="border-bottom: 1px solid #DCCBC5">
+<sc-for list="{{ infos }}" as="i" hint-placeholder-count="3">
+<div style="border-top: 1px solid #DCCBC5">
+<h3 style="margin: 0; font-weight: 400"><button type="button" onClick="{{ i.toggle }}" aria-expanded="{{ i.open }}" style="width: 100%; height: 68px; padding: 0; background: none; border: 0; color: #2B2220; font-size: 15px; display: flex; align-items: center; justify-content: space-between"><span>{{i.title}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="{{i.icon}}"></path></svg></button></h3>
+<sc-if value="{{ i.open }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 0 26px; color: #6A5953">{{i.body}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 136px 0 112px">
+<h2 style="margin: 0; padding: 0 40px 40px; font-weight: 200"><span lang="en" style="display: block; font-family: 'Italiana', 'Noto Sans KR', serif; font-weight: 400; font-size: clamp(44px, 5.4vw, 80px); line-height: 0.95; letter-spacing: -0.015em">Pair It With</span><span style="display: block; margin-top: 14px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em">함께 보기</span></h2>
+<div class="grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 4px">
+<sc-for list="{{ related }}" as="r" hint-placeholder-count="4">
+<a href="#top" onClick="{{ r.pick }}" style="display: block; min-width: 0">
+<span class="shot" style="display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #F1E4DF"><img src="{{r.img}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+<span style="display: block; padding: 20px 12px 0 20px; font-weight: 400; line-height: 1.5">{{r.name}}</span>
+<span style="display: block; padding: 4px 12px 0 20px; font-size: 14px; letter-spacing: 0.02em; color: #6A5953">{{r.price}}원</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<footer style="box-sizing: border-box; padding: 44px 40px 48px; border-top: 1px solid #EEE2DE; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px">
+<span style="font-family: 'Italiana', 'Noto Sans KR', serif; font-size: 24px; letter-spacing: 0.2em">LUMIEL</span>
+<nav aria-label="고객 지원" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 14px">
+<a href="#top" style="line-height: 44px">주문 조회</a>
+<a href="#top" style="line-height: 44px">교환·반품</a>
+<a href="#top" style="line-height: 44px">1:1 문의</a>
+<a href="#top" style="line-height: 44px">이용약관</a>
+<a href="#top" style="line-height: 44px">개인정보처리방침</a>
+</nav>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6A5953">[상호명] · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업신고 [신고번호]<br>[사업장 주소] · 고객센터 [전화번호] · [이메일 주소]</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3670},"product":{"editor":"enum","options":["solitaire","pendant","hoop","bangle","twist","pearl","drop","beads"],"default":"solitaire"}}'>
+class Component extends DCLogic {
+fresh = { view: 0, metal: null, size: null, sizeError: false, guide: false, engraveOn: false, engraveText: '', giftOn: false, qty: 1, notice: null };
+state = { product: null, cart: 0, open: 0, ...this.fresh };
+renderVals() {
+const LIST = [
+{ id: 'solitaire', kind: 'ring', en: 'Solitaire', name: '솔리테어 링', price: 189000, metal: 0, engrave: true, img: '/_blob/5518f050fc6ee0369d52a98542a03c04', views: ['/_blob/581c039eec66730bf690b76885133f7d', '/_blob/334ce5411125f37fbf218250384da8db', '/_blob/2b373ada0b1a2378fa63275b0d3db805'], desc: '스톤 한 점을 네 개의 발로 가볍게 올린 반지입니다. 밴드를 가늘게 다듬어 빛이 먼저 보입니다.', shape: '라운드 스톤 한 점, 네 발 세팅, 가는 밴드' },
+{ id: 'pendant', kind: 'necklace', en: 'Drop', name: '드롭 펜던트 목걸이', price: 149000, metal: 1, img: '/_blob/530f15a954b61c50b815caf2f396fab0', views: ['/_blob/f4d08d90108b205a22b68ddb664cfbdb', '/_blob/ae452382a14717eea85c7d298e730dc6', '/_blob/52a9488daec2e67c20431816eb38d76a'], desc: '물방울 모양 펜던트 가운데에 스톤 한 점을 둔 목걸이입니다.', shape: '물방울 펜던트, 라운드 스톤 한 점, 링크 체인' },
+{ id: 'hoop', kind: 'earring', en: 'Mini Hoop', name: '미니 후프 귀걸이', price: 68000, metal: 1, img: '/_blob/15eace63729828c3bcad7ece81c5635a', views: ['/_blob/1f929964ad3b3d6206feedee2cd74c08', '/_blob/d907e4fa10cd2e21a7d9ca043106f923', '/_blob/7570e1287571c955b375141e4c9e86ce'], desc: '장식 없이 도톰한 곡선만 남긴 작은 후프입니다.', shape: '도톰한 원형 후프, 유광' },
+{ id: 'bangle', kind: 'bracelet', en: 'Charm Bangle', name: '참 뱅글 팔찌', price: 85000, metal: 0, engrave: true, img: '/_blob/61b7f2399638bab1961022955fe8fc3c', views: ['/_blob/21c12b979a6984022c8be20e3b93e8f3', '/_blob/c5dab49846f1e4047819862d232e2b50', '/_blob/4d78e4959df45baee421a471de093dc7'], desc: '매끈한 뱅글에 스톤을 넣은 원형 참 하나를 달았습니다.', shape: '원형 뱅글, 스톤을 넣은 원형 참' },
+{ id: 'twist', kind: 'ring', en: 'Twist', name: '트위스트 밴드 링', price: 79000, metal: 2, engrave: true, img: '/_blob/72955fedc4af106c2d12987e6dd6bf6c', views: ['/_blob/c1642ea22f7192269af593c41ead1c25', '/_blob/f79565fd4822273ab6823124ac88f9ce', '/_blob/2b68743d74940ffe4ea7b8f19cc04ca3'], desc: '두 가닥을 꼬아 만든 밴드 반지입니다. 방향에 따라 빛이 다르게 흐릅니다.', shape: '두 가닥 트위스트 밴드, 유광' },
+{ id: 'pearl', kind: 'necklace', en: 'Pearl', name: '진주 목걸이', price: 129000, metal: -1, img: '/_blob/b258e0e45f3c119ce99681694ae1e309', views: ['/_blob/a769c7503d31fc7b57d8ec1bcb26caf0', '/_blob/4ec0789a3ce423bf91e938af184e2960', '/_blob/d510fbf532f74a32b1fe3cc8fd03d9ef'], desc: '같은 크기의 진주를 한 줄로 이은 목걸이입니다.', shape: '같은 크기의 원형 진주 한 줄' },
+{ id: 'drop', kind: 'earring', en: 'Teardrop', name: '티어드롭 귀걸이', price: 92000, metal: 1, img: '/_blob/a44e6015360f9893b6525e51b031e672', views: ['/_blob/224d66cc9b6e7cd0215384f04bd00276', '/_blob/d5eb4758f197f1ec6ca9b66fe943bdfc', '/_blob/ff992bc8dbde7a011654a7b7e7cc641c'], desc: '스톤 아래로 길게 떨어지는 물방울 모양 귀걸이입니다.', shape: '라운드 스톤, 물방울 드롭' },
+{ id: 'beads', kind: 'bracelet', en: 'Ball Chain', name: '볼 체인 팔찌', price: 74000, metal: 2, img: '/_blob/e56a2bfa6340dedf652e91abdcce40a2', views: ['/_blob/37463abc1a1d57afa5acee745851802d', '/_blob/49fd06d768c8d8f36ca5172ae5d4b0dd', '/_blob/200040cdde071297022d8cc3fbd42605'], desc: '작은 구슬을 촘촘히 이은 팔찌입니다. 하나만 해도, 겹쳐 해도 좋습니다.', shape: '같은 크기의 볼을 이은 체인' }
+];
+const KIND = { ring: '반지', necklace: '목걸이', earring: '귀걸이', bracelet: '팔찌' };
+const METAL = [['실버', '#D3D1CE'], ['골드', '#DDB66E'], ['로즈골드', '#DDA08C']];
+const won = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const st = this.state, set = (o) => this.setState(o);
+const p = LIST.find((x) => x.id === (st.product ?? this.props.product)) || LIST[0];
+const hasMetal = p.metal >= 0, isRing = p.kind === 'ring';
+const metal = st.metal ?? p.metal, metalName = hasMetal ? METAL[metal][0] : '진주';
+const pic = (i) => ({ src: p.views[i], width: hasMetal ? '303%' : '101%', shift: hasMetal ? (-100 / 3) * metal - 0.165 + '%' : '-0.5%', alt: (hasMetal ? metalName + ' ' : '') + p.name + ['', ' 가까이에서 본 모습', ' 다른 각도에서 본 모습'][i] });
+const options = [hasMetal ? metalName : null, st.size ? st.size + '호' : null, st.engraveOn && st.engraveText.trim() ? '각인 "' + st.engraveText.trim() + '"' : null, st.giftOn ? '선물 포장' : null, st.qty + '개'].filter(Boolean).join(' · ');
+const needSize = () => { if (isRing && !st.size) { set({ sizeError: true, notice: null }); return true; } return false; };
+const infos = [['배송', '[배송 기간과 배송비]'], ['교환·반품', '[교환·반품 기간과 조건] 각인한 상품의 교환·반품: [가능 여부]'], ['보증·A/S', '[보증 기간과 수리 정책]']];
+const at = LIST.indexOf(p);
+return {
+en: p.en, name: p.name, price: won(p.price), desc: p.desc, kindLabel: KIND[p.kind],
+main: pic(st.view), close: pic(1),
+views: ['정면 사진', '가까이에서 본 사진', '다른 각도 사진'].map((label, i) => ({ ...pic(i), label: label, on: st.view === i, line: st.view === i ? '#2B2220' : 'transparent', pick: () => set({ view: i }) })),
+hasMetal: hasMetal, metalLabel: metalName,
+metals: METAL.map((m, i) => ({ label: m[0], fill: m[1], on: metal === i, ring: metal === i ? '#2B2220' : 'transparent', color: metal === i ? '#2B2220' : '#6A5953', pick: () => set({ metal: i, notice: null }) })),
+isRing: isRing, sizeError: st.sizeError,
+sizes: [9, 11, 13, 15, 17].map((n) => { const on = st.size === n; return { label: n + '호', on: on, bg: on ? '#2B2220' : '#FFFDFC', color: on ? '#FFFDFC' : '#2B2220', line: on ? '#2B2220' : st.sizeError ? '#A3352B' : '#DCCBC5', pick: () => set({ size: n, sizeError: false, notice: null }) }; }),
+guideOpen: st.guide, guideText: st.guide ? '사이즈 가이드 닫기' : '사이즈 가이드', toggleGuide: () => set({ guide: !st.guide }),
+guide: [9, 11, 13, 15, 17].map((n) => ({ no: n, len: n + 40, dia: ((n + 40) / Math.PI).toFixed(1) })),
+canEngrave: !!p.engrave, engraveOn: st.engraveOn, toggleEngrave: () => set({ engraveOn: !st.engraveOn, notice: null }),
+engraveText: st.engraveText, engraveCount: st.engraveText.length, setEngrave: (e) => set({ engraveText: e.target.value.slice(0, 10), notice: null }),
+giftOn: st.giftOn, toggleGift: () => set({ giftOn: !st.giftOn, notice: null }),
+qty: st.qty, total: won(p.price * st.qty),
+less: () => set({ qty: Math.max(1, st.qty - 1), notice: null }), more: () => set({ qty: Math.min(9, st.qty + 1), notice: null }),
+lessColor: st.qty === 1 ? '#B9A8A2' : '#2B2220', moreColor: st.qty === 9 ? '#B9A8A2' : '#2B2220',
+addToCart: () => { if (!needSize()) set({ cart: st.cart + st.qty, notice: ['장바구니에 담았습니다', p.name + ' · ' + options] }); },
+buyNow: () => { if (!needSize()) set({ notice: ['결제 화면은 준비 중입니다', p.name + ' · ' + options] }); },
+hasNotice: !!st.notice, noticeTitle: st.notice ? st.notice[0] : '', noticeText: st.notice ? st.notice[1] : '',
+cartCount: st.cart, cartLabel: '장바구니, ' + st.cart + '개 담김',
+specs: [
+{ k: '소재', v: hasMetal ? metalName + ' [순도·도금 정보]' : '진주 [진주 종류]' },
+{ k: '형태', v: p.shape },
+{ k: '크기', v: isRing ? '9~17호, [밴드 폭과 스톤 크기]' : '[길이와 두께]' },
+{ k: '무게', v: '[무게]' },
+{ k: '원산지', v: '[원산지]' }
+],
+infos: infos.map((x, i) => ({ title: x[0], body: x[1], open: st.open === i, icon: st.open === i ? 'M5 12h14' : 'M12 5v14M5 12h14', toggle: () => set({ open: st.open === i ? -1 : i }) })),
+related: [1, 2, 3, 5].map((d) => LIST[(at + d) % LIST.length]).map((r) => ({ name: r.name, price: won(r.price), img: r.img, pick: () => set({ ...this.fresh, product: r.id }) }))
+};
+}
+}
+</script>
+</body>
+</html>

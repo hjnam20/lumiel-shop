@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>가상 착용</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1614}
+a{color:#F1ECE0;text-decoration:none}a:hover{color:#D9B777}
+button{font-family:inherit;cursor:pointer}
+input[type=range]{accent-color:#D9B777}
+:focus-visible,label:focus-within{outline:2px solid #D9B777;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #F1ECE0; background: #0E1614; font-size: 16px; line-height: 1.6; word-break: keep-all">
+
+<header style="border-bottom: 1px solid rgba(241,236,224,0.14)">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="Main.dc.html" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500; letter-spacing: 0.24em; line-height: 44px">LUMIEL</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; font-size: 15px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span>쇼핑 계속하기</span></a>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px 80px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 56px">
+
+<div style="flex: 1 1 520px; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 16px">
+<div onPointerDown="{{ dragStart }}" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragEnd }}" onPointerCancel="{{ dragEnd }}" style="position: relative; width: 100%; aspect-ratio: 5 / 6; overflow: hidden; background: #C9D3CC; cursor: {{stageCursor}}; touch-action: {{stageTouch}}; user-select: none">
+<sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}">
+<img src="{{ photo }}" alt="내가 올린 사진" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none">
+</sc-if>
+
+<sc-if value="{{ showFaceModel }}" hint-placeholder-val="{{ true }}">
+<svg role="img" aria-label="정면을 향한 모델 일러스트" viewBox="0 0 600 720" fill="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<circle cx="300" cy="78" r="50" fill="#2B1D18"></circle>
+<path d="M176 290C160 150 220 86 300 86S440 150 424 290Z" fill="#2B1D18"></path>
+<path d="M250 380V476C250 522 180 536 112 562C62 582 42 640 36 720H564C558 640 538 582 488 562C420 536 350 522 350 476V380Z" fill="{{skin}}"></path>
+<path d="M250 404C278 444 322 444 350 404V440C326 474 274 474 250 440Z" fill="{{shade}}"></path>
+<ellipse cx="189" cy="288" rx="15" ry="29" fill="{{shade}}"></ellipse><ellipse cx="411" cy="288" rx="15" ry="29" fill="{{shade}}"></ellipse>
+<path d="M192 250C192 160 240 118 300 118S408 160 408 250C408 342 356 432 300 432S192 342 192 250Z" fill="{{skin}}"></path>
+<path d="M186 268C178 160 236 100 300 100S422 160 414 268C400 206 362 176 300 148C238 176 200 206 186 268Z" fill="#2B1D18"></path>
+<path d="M226 254Q246 242 268 252M332 252Q354 242 374 254" stroke="#3A261E" stroke-width="4" stroke-linecap="round"></path>
+<path d="M228 282Q248 296 268 282M332 282Q352 296 372 282" stroke="#2B1D18" stroke-width="3.5" stroke-linecap="round"></path>
+<path d="M300 288C296 312 290 326 294 332Q300 337 307 332" stroke="{{shade}}" stroke-width="3.5" stroke-linecap="round"></path>
+<path d="M274 370Q288 360 300 366Q312 360 326 370Q300 392 274 370Z" fill="#A04A44"></path>
+<path d="M190 566Q240 566 272 586M410 566Q360 566 328 586" stroke="{{shade}}" stroke-width="3" stroke-linecap="round"></path>
+<path d="M44 668C130 640 190 676 300 676S470 640 556 668L564 720H36Z" fill="#1F4A3E"></path>
+</svg>
+</sc-if>
+
+<sc-if value="{{ showHandModel }}" hint-placeholder-val="{{ false }}">
+<svg role="img" aria-label="손등을 보인 손 일러스트" viewBox="0 0 600 720" fill="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<g stroke="{{skin}}" stroke-linecap="round">
+<path d="M240 548Q172 506 128 396" stroke-width="54"></path>
+<path d="M236 420L205 198" stroke-width="54"></path>
+<path d="M290 412L285 148" stroke-width="54"></path>
+<path d="M344 416L358 190" stroke-width="54"></path>
+<path d="M394 442L428 264" stroke-width="46"></path>
+</g>
+<path d="M209 406C206 480 214 548 236 604V720H378V604C404 548 420 490 417 430L370 396H216Z" fill="{{skin}}"></path>
+<path d="M263 392V424M317 392V426M373 404L371 436M226 520Q244 548 246 580" stroke="{{shade}}" stroke-width="3" stroke-linecap="round"></path>
+<g fill="#F3DDD3" stroke="{{shade}}" stroke-width="1.5">
+<ellipse cx="204" cy="194" rx="14" ry="19" transform="rotate(-8 204 194)"></ellipse>
+<ellipse cx="285" cy="144" rx="14" ry="19"></ellipse>
+<ellipse cx="358" cy="186" rx="14" ry="19" transform="rotate(4 358 186)"></ellipse>
+<ellipse cx="428" cy="261" rx="12" ry="16" transform="rotate(11 428 261)"></ellipse>
+<ellipse cx="126" cy="391" rx="14" ry="18" transform="rotate(-22 126 391)"></ellipse>
+</g>
+<path d="M212 688H402L414 720H200Z" fill="#1F4A3E"></path>
+</svg>
+</sc-if>
+
+<svg role="img" aria-label="{{wornLabel}}" viewBox="0 0 600 720" fill="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<g transform="{{tf.necklace}}">
+<g style="display: {{show.pendant}}">
+<path d="M250 480C246 550 284 584 300 590C316 584 354 550 350 480" stroke="{{dark}}" stroke-width="5"></path>
+<path d="M250 480C246 550 284 584 300 590C316 584 354 550 350 480" stroke="{{light}}" stroke-width="2.6"></path>
+<path d="M300 590C287 606 289 618 300 618S313 606 300 590Z" fill="{{light}}" stroke="{{dark}}" stroke-width="1.6"></path>
+</g>
+<g style="display: {{show.pearl}}" stroke-linecap="round">
+<path d="M249 474C244 540 278 572 300 572S356 540 351 474" stroke="#9C8F7E" stroke-width="14" stroke-dasharray="0 13.4"></path>
+<path d="M249 474C244 540 278 572 300 572S356 540 351 474" stroke="#FBF7F0" stroke-width="11.5" stroke-dasharray="0 13.4"></path>
+</g>
+</g>
+<g transform="{{tf.earL}}">
+<g style="display: {{show.drop}}" fill="{{light}}" stroke="{{dark}}" stroke-width="1.8"><path d="M187 316V328C175 346 178 360 187 360S199 346 187 328"></path><circle cx="187" cy="314" r="4"></circle></g>
+<g style="display: {{show.hoop}}"><circle cx="187" cy="329" r="15" stroke="{{dark}}" stroke-width="6"></circle><circle cx="187" cy="329" r="15" stroke="{{light}}" stroke-width="3.4"></circle></g>
+</g>
+<g transform="{{tf.earR}}">
+<g style="display: {{show.drop}}" fill="{{light}}" stroke="{{dark}}" stroke-width="1.8"><path d="M413 316V328C401 346 404 360 413 360S425 346 413 328"></path><circle cx="413" cy="314" r="4"></circle></g>
+<g style="display: {{show.hoop}}"><circle cx="413" cy="329" r="15" stroke="{{dark}}" stroke-width="6"></circle><circle cx="413" cy="329" r="15" stroke="{{light}}" stroke-width="3.4"></circle></g>
+</g>
+<g transform="{{tf.ring}}">
+<g style="display: {{show.solitaire}}" stroke-linejoin="round">
+<path d="M322 317Q350 333 378 320" stroke="{{dark}}" stroke-width="8.5"></path><path d="M322 317Q350 333 378 320" stroke="{{light}}" stroke-width="5.5"></path>
+<path d="M331 306L340 294H361L370 306L350 330Z" fill="#F4FCFC" stroke="{{dark}}" stroke-width="2"></path>
+<path d="M331 306H370M340 294L345 306L350 294L356 306L361 294M345 306L350 330L356 306" stroke="#6E8C8C" stroke-width="1.2"></path>
+</g>
+<g style="display: {{show.twist}}">
+<path d="M322 312Q336 334 350 324T378 326" stroke="{{dark}}" stroke-width="7"></path><path d="M322 312Q336 334 350 324T378 326" stroke="{{light}}" stroke-width="4.4"></path>
+<path d="M322 324Q336 316 350 326T378 316" stroke="{{dark}}" stroke-width="7"></path><path d="M322 324Q336 316 350 326T378 316" stroke="{{light}}" stroke-width="4.4"></path>
+</g>
+</g>
+<g transform="{{tf.bracelet}}">
+<g style="display: {{show.bangle}}">
+<path d="M234 624Q307 664 380 624" stroke="{{dark}}" stroke-width="9"></path><path d="M234 624Q307 664 380 624" stroke="{{light}}" stroke-width="6"></path>
+<circle cx="307" cy="660" r="10" fill="{{light}}" stroke="{{dark}}" stroke-width="1.8"></circle>
+</g>
+<g style="display: {{show.beads}}" stroke-linecap="round">
+<path d="M235 624Q307 664 379 624" stroke="{{dark}}" stroke-width="13" stroke-dasharray="0 12.4"></path><path d="M235 624Q307 664 379 624" stroke="{{light}}" stroke-width="10" stroke-dasharray="0 12.4"></path>
+</g>
+</g>
+</svg>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<label style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; box-sizing: border-box; padding: 0 24px; background: #D9B777; color: #0E1614; font-size: 15px; font-weight: 500; overflow: hidden">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
+<span>{{photoLabel}}</span>
+<input type="file" accept="image/*" aria-label="{{photoLabel}}" onChange="{{ upload }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+</label>
+<sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ clearPhoto }}" style="height: 48px; padding: 0 22px; background: none; border: 1px solid rgba(241,236,224,0.4); color: #F1ECE0; font-size: 15px">모델로 보기</button>
+</sc-if>
+<p style="margin: 0; flex: 1 1 220px; font-size: 14px; color: #A9B0A6">{{photoNote}}</p>
+</div>
+
+<sc-if value="{{ canAdjust }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #131D1A; border: 1px solid rgba(241,236,224,0.14)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+<div role="group" aria-label="위치를 맞출 주얼리" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ targets }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 44px; padding: 0 16px; background: {{t.bg}}; color: {{t.color}}; border: 1px solid rgba(241,236,224,0.4); font-size: 15px">{{t.label}}</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{ resetAdj }}" style="height: 44px; padding: 0 4px; background: none; border: 0; color: #F1ECE0; font-size: 15px; text-decoration: underline; text-underline-offset: 4px">처음 위치로</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px 28px">
+<sc-for list="{{ sliders }}" as="s" hint-placeholder-count="4">
+<label style="display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 15px"><span style="flex: none; width: 48px">{{s.label}}</span><input type="range" min="{{ s.min }}" max="{{ s.max }}" step="{{ s.step }}" value="{{ s.value }}" onChange="{{ s.set }}" style="flex: 1; min-width: 0; height: 44px; margin: 0"></label>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.3">가상 착용</h1>
+<p style="margin: 0; font-size: 17px; color: #BCC2B8">주얼리를 누르면 바로 착용됩니다. 한 번 더 누르면 벗을 수 있어요.</p>
+</div>
+
+<div role="group" aria-label="착용 부위" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid rgba(241,236,224,0.2)">
+<sc-for list="{{ scenes }}" as="sc" hint-placeholder-count="2">
+<button type="button" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" style="height: 52px; background: none; border: 0; border-bottom: 2px solid {{sc.line}}; color: {{sc.color}}; font-size: 17px">{{sc.label}}</button>
+</sc-for>
+</div>
+
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 500">{{g.label}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 10px">
+<sc-for list="{{ g.items }}" as="p" hint-placeholder-count="2">
+<button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 18px; background: {{p.bg}}; border: 1px solid {{p.line}}; color: #F1ECE0; text-align: left">
+<span style="font-size: 16px; line-height: 1.5">{{p.name}}</span>
+<span style="display: flex; align-self: stretch; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 16px; color: #BCC2B8">{{p.price}}원</span><span style="font-size: 14px; color: #D9B777">{{p.status}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 500">소재 색상</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ metals }}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 12px; background: none; border: 1px solid {{m.line}}; color: #F1ECE0; font-size: 15px"><span style="width: 20px; height: 20px; border-radius: 50%; background: {{m.swatch}}"></span><span>{{m.label}}</span></button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 500">모델 피부 톤</h2>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ skins }}" as="k" hint-placeholder-count="3">
+<button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" aria-label="{{k.label}}" style="width: 44px; height: 44px; padding: 5px; box-sizing: border-box; background: none; border: 1px solid {{k.line}}; border-radius: 50%"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{k.swatch}}"></span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(241,236,224,0.2)">
+<div aria-live="polite" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px">
+<p style="margin: 0; font-size: 16px">착용 중인 주얼리 {{wornCount}}개</p>
+<p style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.2">{{total}}원</p>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A9B0A6">{{wornNames}}</p>
+<button type="button" onClick="{{ addAll }}" disabled="{{ nothingWorn }}" style="height: 56px; background: {{addBg}}; color: #0E1614; border: 0; font-size: 16px; font-weight: 500">{{addLabel}}</button>
+</div>
+</div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+state = {
+scene: 'face', metal: 'gold', skin: 0,
+worn: { necklace: 'pendant', earring: 'drop', ring: 'solitaire', bracelet: 'beads' },
+photos: { face: null, hand: null }, target: { face: 'necklace', hand: 'ring' },
+adj: {}, added: false, photoError: false
+};
+base = { x: 0, y: 0, s: 1, r: 0 };
+anchor = { necklace: [300, 530], earL: [187, 334], earR: [413, 334], ring: [350, 316], bracelet: [307, 640] };
+getAdj(k) { return this.state.adj[k] || this.base; }
+setAdj(k, patch) {
+this.setState((st) => ({ adj: { ...st.adj, [k]: { ...(st.adj[k] || this.base), ...patch } } }));
+}
+sceneTargets() {
+const w = this.state.worn;
+const list = this.state.scene === 'face'
+? [['necklace', '목걸이', w.necklace], ['earL', '왼쪽 귀걸이', w.earring], ['earR', '오른쪽 귀걸이', w.earring]]
+: [['ring', '반지', w.ring], ['bracelet', '팔찌', w.bracelet]];
+return list.filter((t) => t[2]);
+}
+currentTarget() {
+const list = this.sceneTargets();
+const want = this.state.target[this.state.scene];
+const hit = list.find((t) => t[0] === want) || list[0];
+return hit ? hit[0] : null;
+}
+renderVals() {
+const st = this.state;
+const won = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const catalog = {
+necklace: ['목걸이', [['pendant', '드롭 펜던트 목걸이', 149000], ['pearl', '진주 목걸이', 129000]]],
+earring: ['귀걸이', [['drop', '티어드롭 귀걸이', 92000], ['hoop', '미니 후프 귀걸이', 68000]]],
+ring: ['반지', [['solitaire', '솔리테어 링', 189000], ['twist', '트위스트 밴드 링', 79000]]],
+bracelet: ['팔찌', [['bangle', '참 뱅글 팔찌', 85000], ['beads', '볼 체인 팔찌', 74000]]]
+};
+const METALS = { gold: ['골드', '#F0D28C', '#80591A'], silver: ['실버', '#F3F6F6', '#5F6B6E'], rose: ['로즈골드', '#F5C6B4', '#8E4A36'] };
+const SKINS = [['밝은 톤', '#E9C3A4', '#CB9A78'], ['중간 톤', '#CB9670', '#A8744F'], ['어두운 톤', '#8C5C41', '#6A422E']];
+const kinds = st.scene === 'face' ? ['necklace', 'earring'] : ['ring', 'bracelet'];
+const photo = st.photos[st.scene];
+const target = this.currentTarget();
+const on = '#D9B777', off = 'rgba(241,236,224,0.24)';
+
+const groups = kinds.map((kind) => ({
+label: catalog[kind][0],
+items: catalog[kind][1].map((p) => {
+const sel = st.worn[kind] === p[0];
+return {
+name: p[1], price: won(p[2]), on: sel, status: sel ? '착용 중' : '',
+bg: sel ? '#1A2A25' : 'transparent', line: sel ? on : off,
+toggle: () => this.setState({ worn: { ...st.worn, [kind]: sel ? null : p[0] }, added: false })
+};
+})
+}));
+
+const wornItems = Object.keys(catalog).map((k) => catalog[k][1].find((p) => p[0] === st.worn[k])).filter(Boolean);
+const show = {};
+Object.keys(catalog).forEach((k) => catalog[k][1].forEach((p) => {
+show[p[0]] = kinds.includes(k) && st.worn[k] === p[0] ? 'inline' : 'none';
+}));
+const tf = {};
+Object.keys(this.anchor).forEach((k) => {
+const a = photo ? this.getAdj(k) : this.base;
+const c = this.anchor[k];
+tf[k] = 'translate(' + (c[0] + a.x) + ' ' + (c[1] + a.y) + ') rotate(' + a.r + ') scale(' + a.s + ') translate(' + -c[0] + ' ' + -c[1] + ')';
+});
+
+const cur = target ? this.getAdj(target) : this.base;
+const sliders = [['크기', 's', 0.3, 3, 0.02], ['기울기', 'r', -60, 60, 1], ['좌우', 'x', -420, 420, 1], ['상하', 'y', -620, 420, 1]].map((d) => ({
+label: d[0], min: d[2], max: d[3], step: d[4], value: cur[d[1]],
+set: (e) => { if (target) this.setAdj(target, { [d[1]]: Number(e.target.value) }); }
+}));
+
+return {
+skin: SKINS[st.skin][1], shade: SKINS[st.skin][2],
+light: METALS[st.metal][1], dark: METALS[st.metal][2],
+show: show, tf: tf, groups: groups, sliders: sliders,
+photo: photo, hasPhoto: !!photo, noPhoto: !photo,
+showFaceModel: !photo && st.scene === 'face', showHandModel: !photo && st.scene === 'hand',
+canAdjust: !!photo && !!target,
+stageCursor: photo && target ? 'move' : 'default', stageTouch: photo && target ? 'none' : 'auto',
+photoLabel: photo ? '사진 바꾸기' : '내 사진으로 착용하기',
+photoNote: st.photoError ? '사진을 열지 못했어요. JPG나 PNG 파일로 다시 시도해 주세요.'
+: photo ? '사진 위를 끌면 선택한 주얼리가 움직입니다.'
+: (st.scene === 'face' ? '얼굴과 목이 보이는 정면 사진이 좋아요. ' : '손등이 보이는 사진이 좋아요. ') + '사진은 저장되지 않습니다.',
+targets: this.sceneTargets().map((t) => ({
+label: t[1], on: t[0] === target,
+bg: t[0] === target ? '#F1ECE0' : 'transparent', color: t[0] === target ? '#0E1614' : '#F1ECE0',
+pick: () => this.setState({ target: { ...st.target, [st.scene]: t[0] } })
+})),
+scenes: [['face', '목·귀'], ['hand', '손·손목']].map((s) => ({
+label: s[1], on: st.scene === s[0], line: st.scene === s[0] ? on : 'transparent',
+color: st.scene === s[0] ? '#F1ECE0' : '#A9B0A6',
+pick: () => this.setState({ scene: s[0], photoError: false })
+})),
+metals: Object.keys(METALS).map((k) => ({
+label: METALS[k][0], swatch: METALS[k][1], on: st.metal === k, line: st.metal === k ? on : off,
+pick: () => this.setState({ metal: k })
+})),
+skins: SKINS.map((s, i) => ({
+label: s[0], swatch: s[1], on: st.skin === i, line: st.skin === i ? on : off,
+pick: () => this.setState({ skin: i })
+})),
+upload: (e) => {
+const input = e.target;
+const file = input.files && input.files[0];
+if (!file) return;
+const scene = st.scene;
+const reader = new FileReader();
+reader.onload = () => {
+const probe = new Image();
+probe.onload = () => this.setState((s) => ({ photos: { ...s.photos, [scene]: reader.result }, photoError: false }));
+probe.onerror = () => this.setState({ photoError: true });
+probe.src = reader.result;
+};
+reader.onerror = () => this.setState({ photoError: true });
+reader.readAsDataURL(file);
+input.value = '';
+},
+clearPhoto: () => this.setState({ photos: { ...st.photos, [st.scene]: null } }),
+resetAdj: () => { if (target) this.setAdj(target, this.base); },
+dragStart: (e) => {
+if (!photo || !target) return;
+const box = e.currentTarget.getBoundingClientRect();
+this.drag = { px: e.clientX, py: e.clientY, x: cur.x, y: cur.y, k: 600 / box.width, target: target };
+if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId);
+},
+dragMove: (e) => {
+const d = this.drag;
+if (!d) return;
+this.setAdj(d.target, { x: Math.round(d.x + (e.clientX - d.px) * d.k), y: Math.round(d.y + (e.clientY - d.py) * d.k) });
+},
+dragEnd: () => { this.drag = null; },
+wornCount: wornItems.length,
+wornNames: wornItems.length ? wornItems.map((p) => p[1]).join(', ') : '아직 착용한 주얼리가 없습니다.',
+wornLabel: '착용 중: ' + (kinds.map((k) => catalog[k][1].find((p) => p[0] === st.worn[k])).filter(Boolean).map((p) => p[1]).join(', ') || '없음'),
+total: won(wornItems.reduce((a, p) => a + p[2], 0)),
+nothingWorn: !wornItems.length,
+addBg: wornItems.length ? '#D9B777' : '#8E968C',
+addLabel: st.added ? '장바구니에 담았습니다' : '착용한 주얼리 모두 담기',
+addAll: () => this.setState({ added: true })
+};
+}
+}
+</script>
+</body>
+</html>

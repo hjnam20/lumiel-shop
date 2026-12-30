@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>새 디자인 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Noto+Sans+KR:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFDFC}
+a{color:#2B2220;text-decoration:none}a:hover{color:#8A5A4C}
+button{font-family:inherit;font-weight:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #2B2220;outline-offset:3px}
+.shot img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.035)}
+@media (max-width:760px){
+.hero{flex-direction:column}.hero .pic{position:static!important;height:112vw!important;object-position:86% 50%!important}
+.hero .copy{position:static!important;padding:36px 40px 44px!important}
+.top{position:static!important}.top nav{order:3;width:100%;justify-content:space-between}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}.shot:hover img{transform:none}}
+</style>
+</helmet>
+<div id="top" style="font-family: 'Noto Sans KR', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.01em; color: #2B2220; background: #FFFDFC; font-size: 15px; line-height: 1.8; word-break: keep-all">
+
+<div class="hero" style="position: relative; display: flex; background: #F4EBE8">
+<header class="top" style="position: absolute; z-index: 2; top: 0; left: 0; right: 0; box-sizing: border-box; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px">
+<nav aria-label="주요 메뉴" style="flex: 1 1 0; display: flex; gap: 32px; font-size: 14px; white-space: nowrap">
+<a href="#new" style="line-height: 44px">주얼리</a>
+<a href="#tryon" style="line-height: 44px">가상 착용</a>
+<a href="#gift" style="line-height: 44px">선물</a>
+</nav>
+<a href="#top" style="font-family: 'Italiana', 'Noto Sans KR', serif; font-size: 32px; letter-spacing: 0.2em; line-height: 44px; margin-right: -0.2em">LUMIEL</a>
+<div style="flex: 1 1 0; display: flex; justify-content: flex-end; gap: 4px">
+<button type="button" aria-label="검색" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: inherit; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.2 16.2L21 21"></path></svg></button>
+<button type="button" aria-label="{{cartLabel}}" style="height: 44px; padding: 0 0 0 10px; background: none; border: 0; color: inherit; display: flex; align-items: center; gap: 7px; font-size: 14px"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>{{cartCount}}</span></button>
+</div>
+</header>
+<img class="pic" src="/_blob/4f5ee9ccd2b856f61140ae9373f27e15" alt="다이아몬드 한 점을 세팅한 실버 솔리테어 링" style="display: block; width: 100%; height: 820px; object-fit: cover; object-position: 60% 50%">
+<div class="copy" style="position: absolute; left: 0; top: 0; bottom: 0; box-sizing: border-box; padding: 60px 40px 0 clamp(40px, 8vw, 116px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px">
+<h1 style="margin: 0; font-weight: 200"><span lang="en" style="display: block; font-family: 'Italiana', 'Noto Sans KR', serif; font-weight: 400; font-size: clamp(72px, 10vw, 150px); line-height: 0.95; letter-spacing: -0.015em">Solitaire</span><span style="display: block; margin-top: 30px; font-weight: 200; font-size: clamp(22px, 1.95vw, 28px); line-height: 1.5; letter-spacing: -0.02em">가장 단순한 빛, 솔리테어</span></h1>
+<p style="margin: 0; max-width: 26em; text-wrap: balance; font-size: 15px">손끝에 한 점만 남긴 반지입니다.</p>
+<a href="#new" style="margin-top: 26px; line-height: 44px; font-size: 14px; border-bottom: 1px solid #2B2220">신상품 보기</a>
+</div>
+</div>
+
+<section id="new" style="padding: 136px 0 0">
+<div style="box-sizing: border-box; padding: 0 40px 40px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<h2 style="margin: 0; font-weight: 200"><span lang="en" style="display: block; font-family: 'Italiana', 'Noto Sans KR', serif; font-weight: 400; font-size: clamp(48px, 5.4vw, 80px); line-height: 0.95; letter-spacing: -0.015em">New Arrivals</span><span style="display: block; margin-top: 14px; font-weight: 200; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em">신상품</span></h2>
+<div role="group" aria-label="종류" style="display: flex; flex-wrap: wrap; gap: 0 26px">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+<button type="button" onClick="{{ tab.pick }}" aria-pressed="{{ tab.on }}" style="height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{tab.line}}; color: {{tab.color}}; font-size: 14px">{{tab.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 60px 4px">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+<article style="display: flex; flex-direction: column; min-width: 0">
+<a class="shot" href="{{p.href}}" style="display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #F1DFD9"><img src="{{p.img}}" alt="{{p.alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover"></a>
+<div style="padding: 20px 12px 0 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+<div style="min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 400; line-height: 1.5"><a href="{{p.href}}">{{p.name}}</a></h3>
+<p style="margin: 4px 0 0; font-size: 14px; letter-spacing: 0.02em; color: #6A5953">{{p.price}}원</p>
+</div>
+<button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" aria-label="{{p.btn}}" style="flex: none; width: 44px; height: 44px; margin-top: -8px; padding: 0; background: none; border: 0; color: #2B2220; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{p.icon}}"></path></svg></button>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="tryon" style="margin-top: 160px; display: flex; flex-wrap: wrap; align-items: stretch">
+<img src="/_blob/b0c84e81160174c685dfb9ac0fc2fdfa" alt="골드 드롭 펜던트 목걸이를 가까이에서 본 모습" style="flex: 1 1 560px; min-width: 0; width: 50%; aspect-ratio: 1 / 1; max-height: 720px; object-fit: cover; display: block">
+<div style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: 64px clamp(24px, 8vw, 116px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px">
+<h2 style="margin: 0; font-weight: 200"><span lang="en" style="display: block; font-family: 'Italiana', 'Noto Sans KR', serif; font-weight: 400; font-size: clamp(54px, 5.6vw, 84px); line-height: 0.95; letter-spacing: -0.015em">Try It On</span><span style="display: block; margin-top: 26px; font-weight: 200; font-size: 24px; line-height: 1.5; letter-spacing: -0.02em">사기 전에 먼저 착용해 보세요</span></h2>
+<p style="margin: 0; max-width: 26em; text-wrap: balance; font-size: 15px; color: #6A5953">모델에게 바로 입혀 보거나, 내 사진을 올려 위치와 크기를 맞춰 볼 수 있습니다.</p>
+<a href="TryOn.dc.html" style="margin-top: 24px; display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 44px; background: #2B2220; color: #FFFDFC; font-size: 14px; letter-spacing: 0.02em">가상 착용 시작하기</a>
+</div>
+</section>
+
+<section id="gift" style="background: #F4E6E1; display: flex; flex-wrap: wrap-reverse; align-items: stretch">
+<div style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: 72px clamp(24px, 8vw, 116px) 72px clamp(24px, 8vw, 116px); display: flex; flex-direction: column; justify-content: center; gap: 36px">
+<h2 style="margin: 0; font-weight: 200"><span lang="en" style="display: block; font-family: 'Italiana', 'Noto Sans KR', serif; font-weight: 400; font-size: clamp(54px, 5.6vw, 84px); line-height: 0.95; letter-spacing: -0.015em">Gifts</span><span style="display: block; margin-top: 22px; font-weight: 200; font-size: 24px; line-height: 1.5; letter-spacing: -0.02em">마음을 전하는 날</span></h2>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #D9BFB7">
+<a href="#new" style="display: flex; align-items: center; justify-content: space-between; height: 66px; border-top: 1px solid #D9BFB7; font-size: 15px"><span>기념일 선물</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+<a href="#new" style="display: flex; align-items: center; justify-content: space-between; height: 66px; border-top: 1px solid #D9BFB7; font-size: 15px"><span>생일 선물</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+<a href="#new" style="display: flex; align-items: center; justify-content: space-between; height: 66px; border-top: 1px solid #D9BFB7; font-size: 15px"><span>나에게 주는 선물</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<img src="/_blob/9700b2f1e694c7657a7916b3b25967fc" alt="진주 목걸이를 가까이에서 본 모습" style="flex: 1 1 560px; min-width: 0; width: 50%; aspect-ratio: 15 / 11; max-height: 640px; object-fit: cover; display: block">
+</section>
+
+<section aria-label="쇼핑 안내" style="box-sizing: border-box; padding: 104px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px 48px">
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 400">배송</h3><p style="margin: 0; font-size: 14px; color: #6A5953">[배송 기간과 배송비]</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 400">교환·반품</h3><p style="margin: 0; font-size: 14px; color: #6A5953">[교환·반품 기간과 조건]</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 400">보증·A/S</h3><p style="margin: 0; font-size: 14px; color: #6A5953">[보증 기간과 수리 정책]</p></div>
+</section>
+
+<footer style="box-sizing: border-box; padding: 44px 40px 48px; border-top: 1px solid #EEE2DE; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px">
+<span style="font-family: 'Italiana', 'Noto Sans KR', serif; font-size: 24px; letter-spacing: 0.2em">LUMIEL</span>
+<nav aria-label="고객 지원" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 14px">
+<a href="#top" style="line-height: 44px">주문 조회</a>
+<a href="#top" style="line-height: 44px">교환·반품</a>
+<a href="#top" style="line-height: 44px">1:1 문의</a>
+<a href="#top" style="line-height: 44px">이용약관</a>
+<a href="#top" style="line-height: 44px">개인정보처리방침</a>
+</nav>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6A5953">[상호명] · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업신고 [신고번호]<br>[사업장 주소] · 고객센터 [전화번호] · [이메일 주소]</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4150}}'>
+class Component extends DCLogic {
+state = { filter: 'all', added: [] };
+renderVals() {
+const all = [
+{ id: 1, kind: 'ring', name: '솔리테어 링', price: '189,000', metal: '실버', img: '/_blob/5518f050fc6ee0369d52a98542a03c04' },
+{ id: 2, kind: 'necklace', name: '드롭 펜던트 목걸이', price: '149,000', metal: '골드', img: '/_blob/530f15a954b61c50b815caf2f396fab0' },
+{ id: 3, kind: 'earring', name: '미니 후프 귀걸이', price: '68,000', metal: '골드', img: '/_blob/15eace63729828c3bcad7ece81c5635a' },
+{ id: 4, kind: 'bracelet', name: '참 뱅글 팔찌', price: '85,000', metal: '실버', img: '/_blob/61b7f2399638bab1961022955fe8fc3c' },
+{ id: 5, kind: 'ring', name: '트위스트 밴드 링', price: '79,000', metal: '로즈골드', img: '/_blob/72955fedc4af106c2d12987e6dd6bf6c' },
+{ id: 6, kind: 'necklace', name: '진주 목걸이', price: '129,000', metal: '화이트', img: '/_blob/b258e0e45f3c119ce99681694ae1e309' },
+{ id: 7, kind: 'earring', name: '티어드롭 귀걸이', price: '92,000', metal: '골드', img: '/_blob/a44e6015360f9893b6525e51b031e672' },
+{ id: 8, kind: 'bracelet', name: '볼 체인 팔찌', price: '74,000', metal: '로즈골드', img: '/_blob/e56a2bfa6340dedf652e91abdcce40a2' }
+];
+const f = this.state.filter, added = this.state.added;
+return {
+products: all.filter((p) => f === 'all' || p.kind === f).map((p) => {
+const on = added.includes(p.id);
+return {
+name: p.name, price: p.price, img: p.img, href: p.id === 1 ? 'Detail.dc.html' : undefined, alt: p.metal + ' ' + p.name, on: on,
+btn: p.name + (on ? ' 장바구니에서 빼기' : ' 장바구니에 담기'),
+icon: on ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14',
+toggle: () => this.setState({ added: on ? added.filter((i) => i !== p.id) : added.concat(p.id) })
+};
+}),
+tabs: [['all', '전체'], ['ring', '반지'], ['necklace', '목걸이'], ['earring', '귀걸이'], ['bracelet', '팔찌']].map((t) => ({
+label: t[1], on: f === t[0],
+color: f === t[0] ? '#2B2220' : '#6A5953',
+line: f === t[0] ? '#2B2220' : 'transparent',
+pick: () => this.setState({ filter: t[0] })
+})),
+cartCount: added.length, cartLabel: '장바구니, ' + added.length + '개 담김'
+};
+}
+}
+</script>
+</body>
+</html>

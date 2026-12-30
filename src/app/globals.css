@@ -1,26 +1,56 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss" source("../");
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-gothic-a1), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif: var(--font-gowun-batang), "Nanum Myeongjo", serif;
+  --font-mark: var(--font-marcellus), var(--font-gowun-batang), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --breakpoint-nav: 57.5rem;
+
+  --color-ink: #2c1a24;
+  --color-muted: #6a5561;
+  --color-paper: #fcfafa;
+  --color-wine: #6b2438;
+
+  --color-blush: #e3c9cf;
+  --color-rose: #f1e7e9;
+  --color-mist: #dde3e8;
+  --color-frame: #dccfd3;
+
+  --color-line: #e4d9dc;
+  --color-line-strong: #d3c2c7;
+  --color-line-rose: #cdbbc1;
+  --color-line-mist: #b4bfc8;
+
+  --color-footer-text: #f3e9ec;
+  --color-footer-muted: #cdbbc2;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  a:hover {
+    color: var(--color-wine);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+  }
 }

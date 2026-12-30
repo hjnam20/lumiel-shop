@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "shop", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    { "name": "design-preview", "runtimeExecutable": "node", "runtimeArgs": ["design/render/server.js"], "port": 4173 }
+  ]
+}
